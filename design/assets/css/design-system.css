@@ -714,7 +714,257 @@ body.cookie-open .wa-float,
 body.cookie-open .mobile-bar { transform: translateY(150%); }
 
 /* --------------------------------------------------------------------------
-   12. RESPONSIVE
+   12. THEME BRIDGES — natural light → dark section transitions
+   A dark section never slams into a light one: the incoming section fades
+   from the previous section's colour. Both utilities keep the fade above
+   the content zone (short, controlled) so text always sits on solid colour.
+   -------------------------------------------------------------------------- */
+/* Light section that follows a dark (navy) section:
+   the incoming section melts from navy into ivory over a short, tight
+   fade (~80px) with a gold hairline seam at the junction — reads as a
+   stitched hem, not a fog band. */
+.bridge-from-dark {
+  background:
+    linear-gradient(180deg, var(--navy) 0, var(--ivory) 80px, var(--ivory) 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.5);   /* gold-bright seam — it sits on navy */
+  padding-top: calc(var(--section-y) + 40px);
+}
+/* Tinted variant: navy → ivory-dark. */
+.bridge-from-dark--tint {
+  background:
+    linear-gradient(180deg, var(--navy) 0, var(--ivory-dark) 80px, var(--ivory-dark) 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.5);
+  padding-top: calc(var(--section-y) + 40px);
+}
+/* Light section that precedes a dark one:
+   the section's bottom melts into navy over the last ~90px. */
+.bridge-to-dark {
+  background:
+    linear-gradient(180deg, var(--ivory) 0, var(--ivory) calc(100% - 90px), var(--navy) 100%);
+  padding-bottom: calc(var(--section-y) + 48px);
+}
+/* Light → navy-deep (footer). */
+.bridge-to-deep {
+  background:
+    linear-gradient(180deg, var(--ivory) 0, var(--ivory) calc(100% - 70px), var(--navy-deep) 100%);
+  padding-bottom: calc(var(--section-y) + 30px);
+}
+
+/* --------------------------------------------------------------------------
+   13. FIGURES — archival image treatment with caption
+   -------------------------------------------------------------------------- */
+.figure { margin: 0; }
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-img);
+}
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--grey);
+  max-width: 58ch;
+}
+.figure figcaption .credit { color: rgba(90, 90, 85, 0.75); }
+.on-dark .figure figcaption { color: rgba(247, 243, 232, 0.6); }
+
+/* --------------------------------------------------------------------------
+   14. SECTION NUMBER — editorial numeral beside section heads
+   -------------------------------------------------------------------------- */
+.section-head--numbered { position: relative; padding-left: 64px; }
+.section-head--numbered::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 0;
+  top: -6px;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.55;
+}
+.section-head--numbered .kicker::before { display: none; }
+.on-dark .section-head--numbered::before { color: var(--gold-bright); }
+
+/* --------------------------------------------------------------------------
+   15. ARTICLE CARDS — shared by Home, Knowledge Centre and category pages
+   -------------------------------------------------------------------------- */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.article-card figure { margin: 0; }
+.article-media {
+  width: 100%;
+  height: auto;            /* override the size attributes; aspect-ratio then applies */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.article-card:hover .article-media { transform: scale(1.03); }
+/* Heraldic / archival plates display letterboxed on a deeper field */
+.article-media--plate {
+  background: #E4DBC4;     /* deeper than the tinted section so the plate reads */
+  object-fit: contain;
+  padding: 9%;
+  transform: none !important;
+}
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+.article-body h3 { font-size: 1.22rem; line-height: 1.3; }
+.article-body h3 a { color: var(--navy); text-decoration: none; }
+.article-body h3 a:hover { color: var(--gold-deep); }
+.article-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.article-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+.article-meta .sep { color: var(--grey); }
+
+/* Section head row with a right-aligned "browse all" link (shared by
+   Home, Knowledge Centre, category and archive pages) */
+.articles-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+.articles-head .section-head { margin-bottom: 0; }
+.articles-head .link-arrow { margin-bottom: 10px; }   /* optically aligns with the heading baseline */
+
+/* --------------------------------------------------------------------------
+   15b. CLOSING CTA — shared dark band with a bridged entry
+   -------------------------------------------------------------------------- */
+.cta {
+  position: relative;
+  background: linear-gradient(180deg, var(--ivory) 0, var(--navy) 90px, var(--navy) 100%);
+  border-top: 1px solid var(--line-gold);
+  overflow: hidden;
+}
+/* Use when the section above is tinted (ivory-dark): the fade starts
+   from ivory-dark instead of ivory so the junction stays invisible. */
+.cta--from-tint {
+  background: linear-gradient(180deg, var(--ivory-dark) 0, var(--navy) 90px, var(--navy) 100%);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  padding-block: clamp(104px, 12vw, 140px) clamp(72px, 10vw, 116px);
+}
+.cta-inner .kicker { margin-bottom: 18px; }
+.cta-inner h2 {
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 2.8rem);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.cta-inner .lede {
+  margin-inline: auto;
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   15c. NOTE STRIP — gold-edged assurance note (shared: Home + Programmes)
+   -------------------------------------------------------------------------- */
+.steps-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--ivory-dark);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+.steps-note .icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-deep);
+}
+.steps-note p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.steps-note strong { color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   16. CHECK LIST — used on About, Programmes, Community
+   -------------------------------------------------------------------------- */
+.check-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.check-list li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  background:
+    center / 11px 8px no-repeat
+    linear-gradient(45deg, transparent 44%, var(--gold-deep) 44%, var(--gold-deep) 56%, transparent 56%);
+}
+.on-dark .check-list li::before {
+  border-color: rgba(201, 162, 75, 0.6);
+  background-image:
+    linear-gradient(45deg, transparent 44%, var(--gold-bright) 44%, var(--gold-bright) 56%, transparent 56%);
+}
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE
    -------------------------------------------------------------------------- */
 @media (max-width: 1199px) {
   .main-nav { display: none; }

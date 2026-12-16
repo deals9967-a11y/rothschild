@@ -1,76 +1,96 @@
 # Design Mockups — Rothschild Brotherhood
 
-This folder contains the **HTML/CSS design mockups** that are approved **before**
-each page is implemented in Next.js (`app/`). Design first, then code.
+This folder contains the **HTML/CSS design mockups** for every page. Design
+first — the Next.js implementation starts only after the client approves
+these designs.
 
-## How to review a page
+## How to review
 
 ```bash
 git pull
-# then simply open the file in your browser:
-open design/home.html        # macOS
-# or on Windows:  start design\\home.html
-# or on Linux:    xdg-open design/home.html
+# open any page directly in a browser:
+open design/home.html                  # macOS
+# Windows:  start design\home.html
+# Linux:    xdg-open design/home.html
 ```
 
-No build step and no dependencies — everything runs straight from the folder.
-**Test at three widths**: 360–390 px (phone), 768 px (tablet), 1280 px+ (desktop),
-with browser dev tools. Hover states, focus rings (keyboard Tab), the burger
-menu, the cookie banner and the floating WhatsApp button are all interactive.
+No build step, no dependencies. Open `home.html` first, then follow any link
+— **every page and every link in the folder works** (that was a design
+requirement). All historical images are hotlinked from Wikimedia Commons and
+load live in the browser; full licence record in `CREDITS.md`.
 
-## Status
+**Test at three widths**: 360–390 px (phone), 768 px (tablet), 1280 px+
+(desktop). Hover states, focus rings (Tab key), the burger menu, the FAQ
+accordions and the cookie banner are all interactive.
+
+## Page map — all 18 pages
 
 | # | Page | File | Status |
 |---|------|------|--------|
-| 1 | Home (+ design system, header, footer, WhatsApp, mobile bar, cookie banner) | `home.html` | Awaiting review |
-| 2 | About Us | `about.html` | Pending |
-| 3 | Historical Archive | `historical-archive.html` | Pending |
-| 4 | Category template (Financial Literacy) | `category-financial-literacy.html` | Pending |
-| 5 | Knowledge Centre + Article template | `knowledge-centre.html`, `article.html` | Pending |
-| 6 | Community | `community.html` | Pending |
-| 7 | Educational Programmes | `programmes.html` | Pending |
-| 8 | Contact + Thank-you | `contact.html`, `thank-you.html` | Pending |
-| 9 | Legal template | `legal.html` | Pending |
+| 1 | Home | `home.html` | Awaiting review |
+| 2 | About Us | `about.html` | Awaiting review |
+| 3 | Historical Archive | `historical-archive.html` | Awaiting review |
+| 4 | Financial Literacy (category) | `financial-literacy.html` | Awaiting review |
+| 5 | Entrepreneurship (category) | `entrepreneurship.html` | Awaiting review |
+| 6 | Personal Development (category) | `personal-development.html` | Awaiting review |
+| 7 | Knowledge Centre (hub) | `knowledge-centre.html` | Awaiting review |
+| 8 | Article template (example: “From the Judengasse to Five Capitals”) | `article.html` | Awaiting review |
+| 9 | Community | `community.html` | Awaiting review |
+| 10 | Educational Programmes | `programmes.html` | Awaiting review |
+| 11 | Contact | `contact.html` | Awaiting review |
+| 12 | Thank You | `thank-you.html` | Awaiting review |
+| 13 | Transparency | `transparency.html` | Awaiting review |
+| 14 | Privacy Policy | `privacy.html` | Awaiting review |
+| 15 | Terms & Conditions | `terms.html` | Awaiting review |
+| 16 | Refund Policy | `refund.html` | Awaiting review |
+| 17 | Educational Disclaimer | `disclaimer.html` | Awaiting review |
+| 18 | Cookie Policy | `cookies.html` | Awaiting review |
 
 ## File map
 
 ```
 design/
-├── home.html                  ← the page under review
+├── home.html                       ← Home
+├── about.html … cookies.html       ← all inner pages (see table above)
 ├── assets/
-│   ├── css/design-system.css  ← tokens, buttons, header, footer (all pages)
-│   ├── css/home.css           ← home-specific layout
-│   └── js/ui.js               ← shared mockup behaviours
+│   ├── css/design-system.css       ← tokens, buttons, header, footer,
+│   │                                 shared cards, closing CTA, theme bridges
+│   ├── css/pages.css               ← inner-page components: page hero,
+│   │                                 breadcrumb, article prose, timeline,
+│   │                                 record-vs-legend, forms, FAQ, legal
+│   ├── css/home.css                ← home-specific layout (hero, pillars…)
+│   └── js/ui.js                    ← shared mockup behaviours
 ├── README.md
-└── CREDITS.md                 ← image sources and licences (required by the plan)
+└── CREDITS.md                      ← image sources, licences, download list
 ```
 
 ## Conventions locked in the design system
 
 - **Palette** — ivory `#F7F3E8` (60 %), navy `#0B1F3A` (30 %), gold `#B8935A`
-  (10 %, actions only). Never gold text on ivory for small text — `--gold-deep`
-  is the AA-safe gold tone for light backgrounds.
+  (10 %, actions and fine rules only). Never gold text on ivory for small
+  text — `--gold-deep` is the AA-safe gold tone for light backgrounds.
 - **Buttons** — always pill-shaped, one primary gold button per screen,
-  required hover/active/focus/disabled states, 48 px minimum height.
+  48 px minimum height, full hover/active/focus/disabled states.
+- **Theme transitions** — a light section never slams into a dark one: the
+  incoming section fades from the previous section's colour over ~80–110 px
+  with a thin gold hairline seam at the junction (`.bridge-from-dark`,
+  `.bridge-to-dark`, `.cta` gradients).
 - **Typography** — Playfair Display (headings) + Inter (body), self-hosted in
   production via `next/font`; mockups load Google Fonts for review only.
-- **Sections** — 80–120 px desktop / 56–72 px mobile rhythm, 8 px grid.
+- **Sections** — 64–120 px desktop / 48–72 px mobile rhythm, 8 px grid.
 - **WhatsApp** — official glyph, brand green, pre-filled message per page;
   floating button on desktop, fixed bottom bar on mobile (thumb zone).
+- **Independence statement** — kept off the homepage content; it lives in the
+  small print of the footer, the mobile drawer and the dedicated
+  Transparency page.
 
 ## Placeholder policy (do not ship)
 
 These appear in mockups and **must be replaced with client values** before
-launch — tracked in CREDITS.md and the build plan:
+launch — tracked in `CREDITS.md` and the build plan:
 
 - WhatsApp links: `wa.me/0000000000` (client number pending)
-- “Every enquiry is answered within 48 hours” (client must confirm the promise)
 - Author shown as “Editorial Team” (real author name pending)
 - Business email/address (pending; not shown anywhere in mockups)
-
-## Images in mockups
-
-Mockups hotlink verified, licensed sources (Wikimedia Commons CC, Unsplash) so the
-review is lightweight. Every image is recorded in `CREDITS.md`. During
-implementation the images are fetched into the project and optimised with
-`next/image` — the credits file remains the licence record.
+- Historical figures and dates on cards are real and sourced (see
+  `CREDITS.md`); article texts marked in page bodies are editorial drafts.
