@@ -1,0 +1,356 @@
+/* ==========================================================================
+   ROTHSCHILD BROTHERHOOD — HOME PAGE
+   design/assets/css/home.css
+   Depends on design-system.css.
+
+   Section order: hero → intro → pillars → family timeline →
+                  articles → steps → closing CTA
+   Theme rhythm:  dark → ivory → ivory → dark (bridged) → tint (bridged)
+                  → ivory → dark (bridged) → footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HERO — dark navy over the Wiblingen library photograph
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  background: var(--navy);
+  color: var(--ivory);
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Overlay: strong navy behind the text, lighter to the right.
+   z-index matters — the image must stay BELOW the overlay. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    92deg,
+    rgba(7, 21, 39, 0.97) 0%,
+    rgba(7, 21, 39, 0.9) 38%,
+    rgba(7, 21, 39, 0.48) 76%,
+    rgba(7, 21, 39, 0.62) 100%
+  );
+}
+/* Archival inset frame — subtle, desktop only */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: 1;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(104px, 18vh, 180px) clamp(112px, 19vh, 188px);
+  max-width: 860px;
+}
+.hero .kicker { margin-bottom: 28px; }
+.hero h1 {
+  color: var(--ivory);
+  font-size: clamp(2.6rem, 1.7rem + 4.6vw, 4.1rem);
+  line-height: 1.16;
+  max-width: 15ch;
+  margin-bottom: 30px;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+.hero-lede {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: rgba(247, 243, 232, 0.82);
+  max-width: 54ch;
+  margin-bottom: 46px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   INTRO — "Who we are" (follows the dark hero: the section fades
+   from navy into ivory over its first 120px — .bridge-from-dark)
+   -------------------------------------------------------------------------- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+.intro-side .kicker { margin-bottom: 22px; }
+.intro-meta {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.intro-meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--grey);
+}
+.intro-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  flex: none;
+}
+.intro-body p {
+  max-width: 65ch;
+  margin-bottom: 1.25em;
+}
+.intro-body .link-arrow { margin-top: 6px; }
+
+/* --------------------------------------------------------------------------
+   PILLARS — four disciplines
+   -------------------------------------------------------------------------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 26px;
+}
+.pillar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pillar-icon {
+  width: 46px;
+  height: 46px;
+  color: var(--gold-deep);
+}
+.pillar-icon svg { width: 100%; height: 100%; }
+.pillar-card h3 { margin-bottom: 10px; min-height: 3.1em; }
+.pillar-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--grey);
+  margin-bottom: 22px;
+}
+.pillar-card .link-arrow { margin-top: auto; }
+
+/* --------------------------------------------------------------------------
+   FAMILY TIMELINE — four chapters, one rail (dark section, bridged)
+   -------------------------------------------------------------------------- */
+.timeline {
+  background: linear-gradient(180deg, var(--ivory) 0, var(--navy) 110px, var(--navy) 100%);
+  border-top: 1px solid var(--line-gold);
+  padding-top: calc(var(--section-y) + 48px);
+}
+.timeline-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding-top: 38px;
+}
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 2%;
+  right: 2%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 162, 75, 0) 0%,
+    rgba(201, 162, 75, 0.65) 10%,
+    rgba(201, 162, 75, 0.65) 90%,
+    rgba(201, 162, 75, 0) 100%
+  );
+}
+.era { position: relative; }
+.era::before {
+  content: "";
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 4px rgba(201, 162, 75, 0.22);
+}
+.era-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  margin-bottom: 18px;
+  background: rgba(7, 21, 39, 0.5);
+}
+.era-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.02);
+  transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
+}
+/* Heraldic / engraved plates are mounted on an archival paper ground
+   instead of cropped — the crest is a transparent PNG, invisible on navy. */
+.era-media--plate { background: #EAE0C9; }   /* deeper plate tone, closer to the section ivory */
+.era-media--plate img {
+  object-fit: contain;
+  padding: 5.5%;
+  filter: none;
+}
+.era:hover .era-media img { transform: scale(1.04); filter: saturate(1); }
+.era-range {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 7px;
+}
+.era h3 { font-size: 1.18rem; margin-bottom: 8px; }
+.era-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(247, 243, 232, 0.72);
+}
+.timeline-cta {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 26px;
+  border-top: 1px solid rgba(247, 243, 232, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+}
+.timeline-note {
+  font-size: 0.78rem;
+  color: rgba(247, 243, 232, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   ARTICLES BAND — tinted section bridged from the dark timeline
+   (.articles-head lives in design-system.css — shared component)
+   -------------------------------------------------------------------------- */
+.articles-band {
+  background: linear-gradient(180deg, var(--navy) 0, var(--ivory-dark) 80px, var(--ivory-dark) 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.5);   /* seam sits on navy */
+  padding-top: calc(var(--section-y) + 40px);
+}
+
+/* --------------------------------------------------------------------------
+   STEPS — how to take part (steps-note lives in design-system.css)
+   -------------------------------------------------------------------------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+}
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 2.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.step-rule {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+  margin: 18px 0 20px;
+}
+.step h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.step p {
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--grey);
+  max-width: 36ch;
+}
+
+/* --------------------------------------------------------------------------
+   CLOSING CTA — shared component (design-system.css, section 15b);
+   home uses the default ivory→navy bridge.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid .article-card:last-child { display: none; }  /* 3 cards → 2 visible, kept in DOM */
+  .steps-grid { grid-template-columns: 1fr; gap: 36px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+
+  /* Timeline: 4 chapters → 2 × 2 */
+  .timeline-rail { grid-template-columns: repeat(2, 1fr); gap: 32px 22px; padding-top: 0; }
+  .timeline-rail::before { display: none; }
+  .era::before { display: none; }
+  .pillar-card h3 { min-height: 2.2em; }   /* titles wrap at 2-up card width, one line reserve */
+}
+
+@media (max-width: 767px) {
+  .hero::after { display: none; }
+  /* Vertical scrim on mobile: the text spans nearly full width */
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 21, 39, 0.8) 0%,
+      rgba(7, 21, 39, 0.62) 46%,
+      rgba(7, 21, 39, 0.84) 100%
+    );
+  }
+  .hero-inner { padding-block: clamp(40px, 7vh, 64px) clamp(56px, 10vh, 96px); }   /* keeps the CTAs clear of the cookie bar */
+  .hero-lede { font-size: 1.04rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+
+  .pillars-grid { grid-template-columns: 1fr; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .articles-grid .article-card:last-child { display: flex; }
+
+  .articles-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .steps-note { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+
+  .timeline-cta { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 479px) {
+  /* Timeline chapters stay 2-up but tighten */
+  .timeline-rail { gap: 26px 14px; }
+  .era h3 { font-size: 1.05rem; }
+  .era-range { font-size: 0.7rem; }
+  .era-text { font-size: 0.84rem; }
+  .era-media { margin-bottom: 14px; }
+  .pillar-card h3 { min-height: 2.2em; }
+}

@@ -1,0 +1,1023 @@
+/* ==========================================================================
+   ROTHSCHILD BROTHERHOOD — DESIGN SYSTEM
+   design/assets/css/design-system.css
+
+   Single source of truth for every page mockup:
+   colour tokens, typography, buttons, and all shared components
+   (header, footer, floating WhatsApp, mobile action bar, cookie banner).
+
+   Rules enforced here (see build plan):
+   - 60 / 30 / 10  →  ivory background / navy & text / gold accents only.
+   - Gold is never decoration: it marks actions and fine rules only.
+   - Never set small gold text on ivory (contrast) — use --gold-deep.
+   - All buttons are pill-shaped and consistent site-wide.
+   - Focus is always a 2px gold ring with offset (keyboard visible).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colour */
+  --ivory: #F7F3E8;            /* page background (60%) */
+  --ivory-dark: #ECE5D3;       /* bands, cards, callouts */
+  --warm-white: #FFFDF6;       /* card surface on ivory */
+  --navy: #0B1F3A;             /* headings, dark sections (30%) */
+  --navy-deep: #071527;        /* footer */
+  --ink: #23211C;              /* body text on ivory */
+  --grey: #5A5A55;             /* captions, secondary text */
+  --gold: #B8935A;             /* primary button on ivory */
+  --gold-bright: #C9A24B;      /* gold on navy (text & buttons) */
+  --gold-deep: #7A5C31;        /* gold-toned text on ivory (AA safe) */
+  --wa: #25D366;               /* WhatsApp brand */
+  --line: rgba(11, 31, 58, 0.12);
+  --line-light: rgba(247, 243, 232, 0.18);
+  --line-gold: rgba(184, 147, 90, 0.5);
+
+  /* Shape — pills for buttons/badges, 14px cards, 10px media */
+  --radius-pill: 999px;
+  --radius-card: 14px;
+  --radius-img: 10px;
+
+  /* Elevation — restrained, archival */
+  --shadow-1: 0 1px 2px rgba(11, 31, 58, 0.05), 0 8px 24px rgba(11, 31, 58, 0.06);
+  --shadow-2: 0 2px 4px rgba(11, 31, 58, 0.06), 0 18px 44px rgba(11, 31, 58, 0.12);
+
+  /* Typography — families are self-hosted with next/font in app/layout.tsx
+     (variables --font-playfair / --font-inter are set on <html>). */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), "Segoe UI", Arial, sans-serif;
+  --fs-h1: clamp(2.5rem, 1.4rem + 4vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.25rem);
+  --fs-h3: 1.375rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.8125rem;
+  --lh-body: 1.65;
+
+  /* Layout */
+  --container: 1200px;
+  --section-y: clamp(4rem, 3.2rem + 3.5vw, 7.5rem);   /* 64–120px */
+  --header-h: 88px;
+
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+::selection { background: var(--gold); color: var(--navy); }
+
+:focus-visible {
+  outline: 2px solid var(--navy);   /* gold fails 3:1 on ivory (2.6:1); navy is 14.9:1 */
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.mobile-nav :focus-visible { outline-color: var(--gold-bright); }
+
+/* Skip to content — first focusable element */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 20px;
+  background: var(--navy);
+  color: var(--ivory);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 14px; }
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 32px);
+}
+
+.section { padding-block: var(--section-y); }
+
+.section--tint { background: var(--ivory-dark); }
+
+/* Section headers */
+.section-head {
+  max-width: 680px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.section-head .kicker { margin-bottom: 16px; }
+.section-head h2 { margin-bottom: 14px; }
+
+.lede {
+  font-size: 1.0625rem;
+  color: var(--grey);
+  max-width: 62ch;
+}
+.lede--center { margin-inline: auto; }
+.on-dark .lede { color: rgba(247, 243, 232, 0.82); }   /* grey on navy was 2.4:1 */
+
+/* Kicker — small caps label with gold rule */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+.kicker--center::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+.on-dark .kicker { color: var(--gold-bright); }
+.on-dark .kicker::before,
+.on-dark .kicker--center::after { background: var(--gold-bright); }
+
+/* --------------------------------------------------------------------------
+   4. TYPE HELPERS
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: var(--ivory); }
+
+.text-body { max-width: 65ch; }   /* reading width */
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS — pill, consistent, one primary per screen
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;                 /* desktop pointer target */
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+/* Primary — the single gold action on a screen */
+.btn--primary { background: var(--gold); color: var(--navy); }
+.btn--primary:hover {
+  background: #A8824B;
+  box-shadow: 0 10px 24px rgba(184, 147, 90, 0.35);
+}
+.on-dark .btn--primary { background: var(--gold-bright); color: var(--navy); }
+.on-dark .btn--primary:hover { background: #D4AF5E; }
+
+/* Outline — secondary, transparent fill */
+.btn--outline {
+  border-color: rgba(11, 31, 58, 0.35);
+  color: var(--navy);
+}
+.btn--outline:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--ivory);
+}
+.on-dark .btn--outline,
+.btn--outline-light {
+  border-color: rgba(247, 243, 232, 0.55);
+  color: var(--ivory);
+  background: rgba(7, 21, 39, 0.25);   /* resilience over imagery */
+}
+.on-dark .btn--outline:hover,
+.btn--outline-light:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--navy);
+}
+
+/* WhatsApp — official brand colour, used in fixed bars only */
+.btn--wa { background: var(--wa); color: var(--navy); }
+.btn--wa .icon { fill: #FFFFFF; }   /* brand glyph stays white; the label carries the contrast */
+.btn--wa:hover { background: #1FBD5A; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35); }
+
+/* Sizes */
+.btn--lg { min-height: 56px; padding: 16px 34px; font-size: 1rem; }
+.btn--sm { min-height: 44px; padding: 9px 20px; font-size: 0.875rem; }
+
+.btn .icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+/* Tertiary — underlined text link with arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 3px;
+  transition: gap 0.2s var(--ease), color 0.2s var(--ease);
+}
+.link-arrow { position: relative; }
+.link-arrow::before { content: ""; position: absolute; inset: -9px -4px -6px; }   /* 44px hit area, no visual change */
+.link-arrow::after { content: "→"; }
+.link-arrow:hover { gap: 13px; color: var(--gold-deep); }
+.on-dark .link-arrow { color: var(--ivory); border-color: var(--gold-bright); }
+.on-dark .link-arrow:hover { color: var(--gold-bright); }
+
+/* Inline link inside body copy */
+.link-inline {
+  color: var(--gold-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 147, 90, 0.5);
+  text-underline-offset: 3px;
+}
+.link-inline:hover { color: var(--navy); text-decoration-color: var(--gold); }
+
+/* --------------------------------------------------------------------------
+   6. BADGES
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--ivory-dark);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+.badge--gold { background: rgba(184, 147, 90, 0.16); color: var(--gold-deep); }
+.badge--on-dark { background: rgba(201, 162, 75, 0.16); color: var(--gold-bright); }
+
+/* --------------------------------------------------------------------------
+   7. CARDS
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--warm-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: rgba(184, 147, 90, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   8. HEADER
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 243, 232, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 3px solid var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 60px);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand-mark { width: 44px; height: 44px; flex: none; }
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.on-dark .brand-name { color: var(--ivory); }
+
+/* Primary navigation (5 core destinations; About Us lives in the
+   footer, the mobile drawer and the home sections) */
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 36px);
+  list-style: none;
+  padding: 0;
+}
+.main-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: var(--navy);
+  text-decoration: none;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 7px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: right 0.25s var(--ease);
+}
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after { right: 0; }
+
+/* Header enquiry button — short label on very small screens */
+.header-cta .header-cta-short { display: none; }
+
+/* Burger (mobile + tablet) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  border-radius: var(--radius-pill);
+}
+.nav-toggle-line {
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-line:first-child { transform: translateY(4px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-line:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* Mobile drawer — full screen navy */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 20px) 26px 26px;
+  background: var(--navy);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  overflow-y: auto;
+}
+.mobile-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+
+.mobile-nav-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.mobile-nav-links a {
+  display: inline-block;
+  padding: 10px 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--ivory);
+  text-decoration: none;
+}
+.mobile-nav-links a:hover { color: var(--gold-bright); }
+
+.mobile-nav-secondary {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.mobile-nav-secondary a {
+  display: inline-block;
+  padding-block: 11px;
+  font-size: 0.9rem;
+  color: rgba(247, 243, 232, 0.66);
+  text-decoration: none;
+}
+.mobile-nav-secondary a:hover { color: var(--ivory); }
+
+.mobile-nav-actions {
+  margin-top: auto;
+  padding-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+.mobile-nav-actions .btn { width: 100%; }
+.mobile-nav-note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(247, 243, 232, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   9. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(247, 243, 232, 0.78);
+  border-top: 1px solid rgba(184, 147, 90, 0.35);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-block: clamp(48px, 7vw, 72px) 48px;
+}
+
+.footer-brand .brand { margin-bottom: 18px; }
+.footer-slogan {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+.footer-note {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(247, 243, 232, 0.55);
+  max-width: 34ch;
+}
+
+.footer-title {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 18px;
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.footer-links a {
+  display: inline-block;
+  padding-block: 10px;            /* 44px target */
+  font-size: 0.9rem;
+  color: rgba(247, 243, 232, 0.78);
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-bright);
+  text-underline-offset: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(247, 243, 232, 0.14);
+  padding-block: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 0.8rem;
+  color: rgba(247, 243, 232, 0.55);
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  list-style: none;
+  padding: 0;
+}
+.footer-legal a,
+.footer-legal button {
+  display: inline-block;
+  padding-block: 12px;           /* 44px target */
+  color: rgba(247, 243, 232, 0.55);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+.footer-legal a:hover,
+.footer-legal button:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-bright);
+  text-underline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   10. FLOATING WHATSAPP (desktop) + MOBILE ACTION BAR
+   -------------------------------------------------------------------------- */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wa);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.42);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.wa-float.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.wa-float .icon { width: 28px; height: 28px; fill: #FFFFFF; }
+.wa-float::before {
+  content: "Chat with us";
+  position: absolute;
+  right: calc(100% + 14px);
+  padding: 6px 14px;
+  background: var(--navy);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.wa-float:hover::before { opacity: 1; transform: none; }
+
+/* Fixed bottom bar — mobile thumb zone.
+   Hidden on desktop: the rule below must come AFTER the base styles
+   so it wins the cascade for min-width: 768px. */
+.mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(247, 243, 232, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  transform: translateY(110%);
+  transition: transform 0.35s var(--ease);
+}
+.mobile-bar.is-visible { transform: none; }
+.mobile-bar .btn { flex: 1; }
+
+@media (min-width: 768px) {
+  .mobile-bar { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   11. COOKIE BANNER
+   -------------------------------------------------------------------------- */
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 14px max(20px, calc((100vw - var(--container)) / 2 + 20px)) calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--warm-white);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 28px rgba(11, 31, 58, 0.1);
+  animation: cookie-in 0.4s var(--ease);
+}
+.cookie-banner.is-open { display: flex; }
+@keyframes cookie-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.cookie-banner p {
+  flex: 1 1 420px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--grey);
+  max-width: 80ch;
+}
+.cookie-banner strong { color: var(--navy); }
+.cookie-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.cookie-actions .btn { flex: 0 0 auto; min-width: 0; padding-inline: 20px; }
+.btn--cookie-accept { background: var(--navy); color: var(--ivory); }
+.btn--cookie-accept:hover { background: #14294a; }
+.btn--cookie-reject {
+  border-color: rgba(11, 31, 58, 0.35);
+  color: var(--navy);
+}
+.btn--cookie-reject:hover { background: var(--navy); color: var(--ivory); }
+
+/* While the cookie banner is open, keep other fixed UI out of its way */
+body.cookie-open .wa-float,
+body.cookie-open .mobile-bar { transform: translateY(150%); }
+
+/* --------------------------------------------------------------------------
+   12. THEME BRIDGES — natural light → dark section transitions
+   A dark section never slams into a light one: the incoming section fades
+   from the previous section's colour. Both utilities keep the fade above
+   the content zone (short, controlled) so text always sits on solid colour.
+   -------------------------------------------------------------------------- */
+/* Light section that follows a dark (navy) section:
+   the incoming section melts from navy into ivory over a short, tight
+   fade (~80px) with a gold hairline seam at the junction — reads as a
+   stitched hem, not a fog band. */
+.bridge-from-dark {
+  background:
+    linear-gradient(180deg, var(--navy) 0, var(--ivory) 80px, var(--ivory) 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.5);   /* gold-bright seam — it sits on navy */
+  padding-top: calc(var(--section-y) + 40px);
+}
+/* Tinted variant: navy → ivory-dark. */
+.bridge-from-dark--tint {
+  background:
+    linear-gradient(180deg, var(--navy) 0, var(--ivory-dark) 80px, var(--ivory-dark) 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.5);
+  padding-top: calc(var(--section-y) + 40px);
+}
+/* Light section that precedes a dark one:
+   the section's bottom melts into navy over the last ~90px. */
+.bridge-to-dark {
+  background:
+    linear-gradient(180deg, var(--ivory) 0, var(--ivory) calc(100% - 90px), var(--navy) 100%);
+  padding-bottom: calc(var(--section-y) + 48px);
+}
+/* Light → navy-deep (footer). */
+.bridge-to-deep {
+  background:
+    linear-gradient(180deg, var(--ivory) 0, var(--ivory) calc(100% - 70px), var(--navy-deep) 100%);
+  padding-bottom: calc(var(--section-y) + 30px);
+}
+
+/* --------------------------------------------------------------------------
+   13. FIGURES — archival image treatment with caption
+   -------------------------------------------------------------------------- */
+.figure { margin: 0; }
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-img);
+}
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--grey);
+  max-width: 58ch;
+}
+.figure figcaption .credit { color: rgba(90, 90, 85, 0.75); }
+.on-dark .figure figcaption { color: rgba(247, 243, 232, 0.6); }
+
+/* --------------------------------------------------------------------------
+   14. SECTION NUMBER — editorial numeral beside section heads
+   -------------------------------------------------------------------------- */
+.section-head--numbered { position: relative; padding-left: 64px; }
+.section-head--numbered::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 0;
+  top: -6px;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.55;
+}
+.section-head--numbered .kicker::before { display: none; }
+.on-dark .section-head--numbered::before { color: var(--gold-bright); }
+
+/* --------------------------------------------------------------------------
+   15. ARTICLE CARDS — shared by Home, Knowledge Centre and category pages
+   -------------------------------------------------------------------------- */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.article-card figure { margin: 0; }
+.article-media {
+  width: 100%;
+  height: auto;            /* override the size attributes; aspect-ratio then applies */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.article-card:hover .article-media { transform: scale(1.03); }
+/* Heraldic / archival plates display letterboxed on a deeper field */
+.article-media--plate {
+  background: #E4DBC4;     /* deeper than the tinted section so the plate reads */
+  object-fit: contain;
+  padding: 9%;
+  transform: none !important;
+}
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+.article-body h3 { font-size: 1.22rem; line-height: 1.3; }
+.article-body h3 a { color: var(--navy); text-decoration: none; }
+.article-body h3 a:hover { color: var(--gold-deep); }
+.article-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.article-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+.article-meta .sep { color: var(--grey); }
+
+/* Section head row with a right-aligned "browse all" link (shared by
+   Home, Knowledge Centre, category and archive pages) */
+.articles-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+.articles-head .section-head { margin-bottom: 0; }
+.articles-head .link-arrow { margin-bottom: 10px; }   /* optically aligns with the heading baseline */
+
+/* --------------------------------------------------------------------------
+   15b. CLOSING CTA — shared dark band with a bridged entry
+   -------------------------------------------------------------------------- */
+.cta {
+  position: relative;
+  background: linear-gradient(180deg, var(--ivory) 0, var(--navy) 90px, var(--navy) 100%);
+  border-top: 1px solid var(--line-gold);
+  overflow: hidden;
+}
+/* Use when the section above is tinted (ivory-dark): the fade starts
+   from ivory-dark instead of ivory so the junction stays invisible. */
+.cta--from-tint {
+  background: linear-gradient(180deg, var(--ivory-dark) 0, var(--navy) 90px, var(--navy) 100%);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  padding-block: clamp(104px, 12vw, 140px) clamp(72px, 10vw, 116px);
+}
+.cta-inner .kicker { margin-bottom: 18px; }
+.cta-inner h2 {
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 2.8rem);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.cta-inner .lede {
+  margin-inline: auto;
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   15c. NOTE STRIP — gold-edged assurance note (shared: Home + Programmes)
+   -------------------------------------------------------------------------- */
+.steps-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--ivory-dark);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+.steps-note .icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-deep);
+}
+.steps-note p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.steps-note strong { color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   16. CHECK LIST — used on About, Programmes, Community
+   -------------------------------------------------------------------------- */
+.check-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.check-list li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  background:
+    center / 11px 8px no-repeat
+    linear-gradient(45deg, transparent 44%, var(--gold-deep) 44%, var(--gold-deep) 56%, transparent 56%);
+}
+.on-dark .check-list li::before {
+  border-color: rgba(201, 162, 75, 0.6);
+  background-image:
+    linear-gradient(45deg, transparent 44%, var(--gold-bright) 44%, var(--gold-bright) 56%, transparent 56%);
+}
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .main-nav { display: none; }
+  .nav-toggle { display: inline-flex; }
+}
+
+/* Shared article-card grids collapse on smaller screens — applies to every
+   page that uses .articles-grid (home-specific tweaks stay in home.css). */
+@media (max-width: 1023px) {
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 68px; }
+  body { font-size: 1rem; }
+
+  .wa-float { display: none; }
+  body.has-mobile-bar { padding-bottom: 74px; }
+
+  .articles-grid { grid-template-columns: 1fr; }
+
+  .cookie-actions { width: 100%; }
+  .cookie-actions .btn { flex: 1 1 0; padding-inline: 12px; }
+
+  /* Buttons stack full-width in tight columns */
+  .btn-group-stack { flex-direction: column; }
+  .btn-group-stack .btn { width: 100%; }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 48px 36px;
+  }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 479px) {
+  .header-cta .header-cta-full { display: none; }
+  .header-cta .header-cta-short { display: inline; }
+  .brand-name { font-size: 0.95rem; }
+}
+
+/* --------------------------------------------------------------------------
+   13. MOTION SAFETY
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

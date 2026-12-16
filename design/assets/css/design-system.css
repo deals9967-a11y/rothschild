@@ -971,12 +971,20 @@ body.cookie-open .mobile-bar { transform: translateY(150%); }
   .nav-toggle { display: inline-flex; }
 }
 
+/* Shared article-card grids collapse on smaller screens — applies to every
+   page that uses .articles-grid (home-specific tweaks stay in home.css). */
+@media (max-width: 1023px) {
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 767px) {
   :root { --header-h: 68px; }
   body { font-size: 1rem; }
 
   .wa-float { display: none; }
   body.has-mobile-bar { padding-bottom: 74px; }
+
+  .articles-grid { grid-template-columns: 1fr; }
 
   .cookie-actions { width: 100%; }
   .cookie-actions .btn { flex: 1 1 0; padding-inline: 12px; }

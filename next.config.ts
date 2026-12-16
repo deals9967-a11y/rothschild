@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /* Images: all assets are self-hosted under /public/images by
+     scripts/fetch-images.sh (licence record: design/CREDITS.md).
+     next/image optimises and serves them from our own domain — no
+     third-party image requests at runtime. */
 };
 
 export default nextConfig;
