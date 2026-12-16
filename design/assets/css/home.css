@@ -1,0 +1,408 @@
+/* ==========================================================================
+   ROTHSCHILD BROTHERHOOD — HOME PAGE
+   design/assets/css/home.css
+   Depends on design-system.css.
+
+   Section order: hero → independence strip → intro → pillars →
+                  articles → steps → closing CTA
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HERO — dark navy over the Wiblingen library photograph
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  background: var(--navy);
+  color: var(--ivory);
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Overlay: strong navy behind the text, lighter to the right.
+   z-index matters — the image must stay BELOW the overlay. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    92deg,
+    rgba(7, 21, 39, 0.97) 0%,
+    rgba(7, 21, 39, 0.9) 38%,
+    rgba(7, 21, 39, 0.48) 76%,
+    rgba(7, 21, 39, 0.62) 100%
+  );
+}
+/* Archival inset frame — subtle, desktop only */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: 1;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(88px, 15vh, 148px) clamp(96px, 16vh, 160px);
+  max-width: 780px;
+}
+.hero .kicker { margin-bottom: 20px; }
+.hero h1 {
+  color: var(--ivory);
+  font-size: clamp(2.6rem, 1.7rem + 4.6vw, 4.1rem);
+  max-width: 15ch;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+.hero-lede {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: rgba(247, 243, 232, 0.82);
+  max-width: 54ch;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.hero-micro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: rgba(247, 243, 232, 0.62);
+}
+.hero-micro::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: rgba(201, 162, 75, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   INDEPENDENCE STRIP
+   -------------------------------------------------------------------------- */
+.independence {
+  background: var(--ivory-dark);
+  border-block: 1px solid var(--line);
+}
+.independence-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 20px;
+}
+.independence-inner .icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold-deep);
+}
+.independence-inner p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--grey);
+  max-width: 92ch;
+}
+.independence-inner strong { color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   INTRO — "Who we are"
+   -------------------------------------------------------------------------- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+.intro-side .kicker { margin-bottom: 22px; }
+.intro-meta {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.intro-meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--grey);
+}
+.intro-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  flex: none;
+}
+.intro-body p {
+  max-width: 65ch;
+  margin-bottom: 1.25em;
+}
+.intro-body .link-arrow { margin-top: 6px; }
+
+/* --------------------------------------------------------------------------
+   PILLARS — four disciplines
+   -------------------------------------------------------------------------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 26px;
+}
+.pillar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pillar-icon {
+  width: 46px;
+  height: 46px;
+  color: var(--gold-deep);
+}
+.pillar-icon svg { width: 100%; height: 100%; }
+.pillar-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(184, 147, 90, 0.85);
+}
+.pillar-card h3 { margin-bottom: 10px; }
+.pillar-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--grey);
+  margin-bottom: 22px;
+}
+.pillar-card .link-arrow { margin-top: auto; }
+
+/* --------------------------------------------------------------------------
+   ARTICLES — latest from the Knowledge Centre
+   -------------------------------------------------------------------------- */
+.articles-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+.articles-head .section-head { margin-bottom: 0; }
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.article-card figure { margin: 0; }
+.article-media {
+  width: 100%;
+  height: auto;            /* override the size attributes; aspect-ratio then applies */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.article-card:hover .article-media { transform: scale(1.03); }
+/* Heraldic / archival plates display letterboxed on an ivory-dark field */
+.article-media--plate {
+  background: #E4DBC4;     /* deeper than the tinted section so the plate reads */
+  object-fit: contain;
+  padding: 9%;
+  transform: none !important;
+}
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+.article-body h3 { font-size: 1.22rem; line-height: 1.3; }
+.article-body h3 a { color: var(--navy); text-decoration: none; }
+.article-body h3 a:hover { color: var(--gold-deep); }
+.article-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.article-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+.article-meta .sep { color: rgba(184, 147, 90, 0.7); }
+
+/* --------------------------------------------------------------------------
+   STEPS — how to take part
+   -------------------------------------------------------------------------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+}
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 2.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+.step-rule {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+  margin: 18px 0 20px;
+}
+.step h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.step p {
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--grey);
+  max-width: 36ch;
+}
+.steps-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding: 20px 24px;
+  background: var(--ivory-dark);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+.steps-note .icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-deep);
+}
+.steps-note p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.steps-note strong { color: var(--navy); }
+
+/* --------------------------------------------------------------------------
+   CLOSING CTA
+   -------------------------------------------------------------------------- */
+.cta {
+  position: relative;
+  background: var(--navy);
+  border-top: 1px solid rgba(201, 162, 75, 0.35);
+  overflow: hidden;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  padding-block: clamp(72px, 10vw, 116px);
+}
+.cta-inner .kicker { margin-bottom: 18px; }
+.cta-inner h2 {
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 2.8rem);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.cta-inner .lede {
+  margin-inline: auto;
+  max-width: 52ch;
+  margin-bottom: 36px;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.cta-micro {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: rgba(247, 243, 232, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid .article-card:last-child { display: none; }  /* 3 cards → 2 visible, kept in DOM */
+  .steps-grid { grid-template-columns: 1fr; gap: 36px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 767px) {
+  .hero::after { display: none; }
+  /* Vertical scrim on mobile: the text spans nearly full width */
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 21, 39, 0.8) 0%,
+      rgba(7, 21, 39, 0.62) 46%,
+      rgba(7, 21, 39, 0.84) 100%
+    );
+  }
+  .hero-inner { padding-block: clamp(64px, 12vh, 96px) clamp(72px, 14vh, 110px); }
+  .hero-lede { font-size: 1.04rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .independence-inner { flex-direction: column; gap: 10px; }
+
+  .pillars-grid { grid-template-columns: 1fr; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .articles-grid .article-card:last-child { display: flex; }
+
+  .articles-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .steps-note { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+}
