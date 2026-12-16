@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { ArticleCard } from "@/app/components/ArticleCard";
 import { WhatsAppIcon } from "@/app/components/icons";
@@ -73,7 +74,7 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-export default async function ArticlePage({
+async function ArticleContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -83,7 +84,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   return (
-    <main id="main">
+    <>
       {/* ================= ARTICLE HERO ================= */}
       <section className="page-hero page-hero--media">
         <div className="container page-hero-inner">
@@ -211,6 +212,42 @@ export default async function ArticlePage({
         prev={article.continue.prev}
         next={article.continue.next}
       />
+    </>
+  );
+}
+
+function ArticleFallback() {
+  return (
+    <>
+      <section className="page-hero page-hero--media">
+        <div className="container page-hero-inner">
+          <div>
+            <p className="kicker">Knowledge Centre</p>
+            <h1>Loading article</h1>
+          </div>
+        </div>
+      </section>
+      <section className="section bridge-from-dark">
+        <div className="container content-grid">
+          <p className="prose-lead" role="status">
+            Loading article content…
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function ArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <main id="main">
+      <Suspense fallback={<ArticleFallback />}>
+        <ArticleContent params={params} />
+      </Suspense>
     </main>
   );
 }
