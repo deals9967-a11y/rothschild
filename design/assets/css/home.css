@@ -55,15 +55,16 @@
 .hero-inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(88px, 15vh, 148px) clamp(96px, 16vh, 160px);
-  max-width: 780px;
+  padding-block: clamp(104px, 18vh, 180px) clamp(112px, 19vh, 188px);
+  max-width: 860px;
 }
-.hero .kicker { margin-bottom: 20px; }
+.hero .kicker { margin-bottom: 28px; }
 .hero h1 {
   color: var(--ivory);
   font-size: clamp(2.6rem, 1.7rem + 4.6vw, 4.1rem);
+  line-height: 1.16;
   max-width: 15ch;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
   text-wrap: balance;
 }
 .hero h1 em {
@@ -73,15 +74,15 @@
 }
 .hero-lede {
   font-size: 1.125rem;
-  line-height: 1.7;
+  line-height: 1.75;
   color: rgba(247, 243, 232, 0.82);
   max-width: 54ch;
-  margin-bottom: 36px;
+  margin-bottom: 46px;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 18px;
 }
 
 /* --------------------------------------------------------------------------

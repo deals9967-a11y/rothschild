@@ -23,6 +23,30 @@ load live in the browser; full licence record in `CREDITS.md`.
 (desktop). Hover states, focus rings (Tab key), the burger menu, the FAQ
 accordions and the cookie banner are all interactive.
 
+## Review round 2 — what changed
+
+- **Content, not summaries.** The Knowledge Centre now opens with a
+  “How to Use This Library” guide and an editorial-standards section, and
+  every field block carries a readable field guide before its article cards.
+  The three category pages (Financial Literacy, Entrepreneurship, Personal
+  Development) each start with a prose “Foundations” section before the
+  module list — people can read on the page itself, not only click cards.
+- **Key Figures, century by century.** The Historical Archive has a new
+  section profiling one or two family members per century — Mayer Amschel
+  (18th c.), Nathan and James (19th c.), Walter and Edmond (20th c.),
+  Jacob and the family today (21st c.) — each with a portrait and a
+  readable, sourced biography. The timeline stays as it was.
+- **Smooth navigation.** Every content page ends with a **Continue** band
+  (previous / up next) that walks the whole site in one chain:
+  Home → Knowledge Centre → Historical Archive → Financial Literacy →
+  Entrepreneurship → Personal Development → Community → Programmes → Contact.
+- **Hero and header given room.** The hero text block and the header
+  navigation are more generously spaced (taller header, wider gaps) so the
+  top of the page no longer feels compacted.
+- Images stay hotlinked from Wikimedia Commons in the mockups (see
+  `CREDITS.md`); fast loading is handled at implementation time via
+  self-hosted, optimised `next/image` assets.
+
 ## Page map — all 18 pages
 
 | # | Page | File | Status |
@@ -57,6 +81,7 @@ design/
 │   │                                 shared cards, closing CTA, theme bridges
 │   ├── css/pages.css               ← inner-page components: page hero,
 │   │                                 breadcrumb, article prose, timeline,
+│   │                                 key-figure profiles, continue band,
 │   │                                 record-vs-legend, forms, FAQ, legal
 │   ├── css/home.css                ← home-specific layout (hero, pillars…)
 │   └── js/ui.js                    ← shared mockup behaviours

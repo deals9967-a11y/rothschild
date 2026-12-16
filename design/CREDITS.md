@@ -25,9 +25,13 @@ a licence link), never a permission request.
 | 9 | Archive — wine card | [Château Lafite-Rothschild.jpg](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Lafite-Rothschild.jpg) | CC BY-SA 4.0 | PA |
 | 10 | Archive — Suez timeline entry | [Lionel de Rothschild HOC.jpg](https://commons.wikimedia.org/wiki/File:Lionel_de_Rothschild_HOC.jpg) | Public domain | Unknown (19th-century print) |
 | 11 | Archive characters card; Knowledge Centre card | [WalterRothschildWithZebras.jpg](https://commons.wikimedia.org/wiki/File:WalterRothschildWithZebras.jpg) | Public domain | J. T. Newman |
-| 12 | Archive timeline “Today” + card | [New Court Rothschild Building.jpg](https://commons.wikimedia.org/wiki/File:New_Court_Rothschild_Building.jpg) | CC BY-SA 2.5 | Adrian Welch |
+| 12 | Archive timeline “Today” + card; Key Figures “The Family Today” | [New Court Rothschild Building.jpg](https://commons.wikimedia.org/wiki/File:New_Court_Rothschild_Building.jpg) | CC BY-SA 2.5 | Adrian Welch |
 | 13 | Archive — philanthropy card | [KnessetBuildingNov152022.jpg](https://commons.wikimedia.org/wiki/File:KnessetBuildingNov152022.jpg) | CC BY-SA 4.0 | Hagai Agmon-Snir |
 | 14 | About Us — section figure | [Red Drawing Room at Waddesdon Manor.jpg](https://commons.wikimedia.org/wiki/File:Red_Drawing_Room_at_Waddesdon_Manor.jpg) | CC BY-SA 4.0 | National Trust, Waddesdon Manor / John Bigelow Taylor |
+| 15 | Archive — Key Figures: James Mayer de Rothschild | [James de Rothschild (1792-1868).jpg](https://commons.wikimedia.org/wiki/File:James_de_Rothschild_(1792-1868).jpg) | Public domain | After Hippolyte Flandrin |
+| 16 | Archive — Key Figures: Walter, 2nd Baron Rothschild | [Walter Rothschild, 2nd Baron Rothschild.jpg](https://commons.wikimedia.org/wiki/File:Walter_Rothschild,_2nd_Baron_Rothschild.jpg) | Public domain | Unknown |
+| 17 | Archive — Key Figures: Edmond James de Rothschild | [Edmond James de Rothschild.jpg](https://commons.wikimedia.org/wiki/File:Edmond_James_de_Rothschild.jpg) | Public domain | Unknown |
+| 18 | Archive — Key Figures: Jacob, 4th Baron Rothschild | [Jacob Rothschild Amana nli (cropped).jpg](https://commons.wikimedia.org/wiki/File:Jacob_Rothschild_Amana_nli_(cropped).jpg) | CC BY-SA 4.0 | National Library of Israel / Hanan Cohen |
 
 ## 2. Unsplash — business / lifestyle images
 
@@ -36,15 +40,15 @@ use, no permission needed; selling unaltered copies is not permitted).
 
 | # | Used on | Photo | Author | Source |
 |---|---------|-------|--------|--------|
-| 15 | Home + Financial Literacy — analytics card | photo-1460925895917-afdab827c52f | Carlos Muza | [unsplash.com/photos/f77Bh3inUpE](https://unsplash.com/photos/f77Bh3inUpE) |
-| 16 | Home + Entrepreneurship — team planning card | photo-1522071820081-009f0129c71c | Annie Spratt | [unsplash.com/photos/2d4lAQalbpc](https://unsplash.com/photos/2d4lAQalbpc) |
-| 17 | Financial Literacy + Programmes — calculator card | photo-1554224155-6726b3ff858f | Kelly Sikkema | [unsplash.com/photos/xoU52jUVUXA](https://unsplash.com/photos/xoU52jUVUXA) |
-| 18 | Financial Literacy — savings jar card | photo-1579621970563-ebec7560ff3e | micheile henderson | [unsplash.com/photos/ZVprbBmT8QA](https://unsplash.com/photos/ZVprbBmT8QA) |
-| 19 | Entrepreneurship + Programmes — strategy meeting card | photo-1454165804606-c3d57bc86b40 | Rawpixel | [unsplash.com/photos/-gWRtKfW2Wo](https://unsplash.com/photos/-gWRtKfW2Wo) |
-| 20 | Entrepreneurship — trust meeting card | photo-1517048676732-d65bc937f952 | Amy Hirschi | [unsplash.com/photos/JKUTrN4ZEzk](https://unsplash.com/photos/JKUTrN4ZEzk) |
-| 21 | Personal Development + Programmes — study corner card | photo-1495474472287-4d71bcdd2085 | Aaron Burden | [unsplash.com/photos/GvuYsAdeXwo](https://unsplash.com/photos/GvuYsAdeXwo) |
-| 22 | Personal Development — notebook card | photo-1450101499163-c8848c66ca85 | Green Chameleon | [unsplash.com/@gchrm](https://unsplash.com/@gchrm) |
-| 23 | Personal Development — group discussion card | photo-1529156069898-49953e39b3ac | You X Ventures | [unsplash.com/photos/HhDx3cCvtWk](https://unsplash.com/photos/HhDx3cCvtWk) |
+| 19 | Home + Financial Literacy — analytics card | photo-1460925895917-afdab827c52f | Carlos Muza | [unsplash.com/photos/f77Bh3inUpE](https://unsplash.com/photos/f77Bh3inUpE) |
+| 20 | Home + Entrepreneurship — team planning card | photo-1522071820081-009f0129c71c | Annie Spratt | [unsplash.com/photos/2d4lAQalbpc](https://unsplash.com/photos/2d4lAQalbpc) |
+| 21 | Financial Literacy + Programmes — calculator card | photo-1554224155-6726b3ff858f | Kelly Sikkema | [unsplash.com/photos/xoU52jUVUXA](https://unsplash.com/photos/xoU52jUVUXA) |
+| 22 | Financial Literacy — savings jar card | photo-1579621970563-ebec7560ff3e | micheile henderson | [unsplash.com/photos/ZVprbBmT8QA](https://unsplash.com/photos/ZVprbBmT8QA) |
+| 23 | Entrepreneurship + Programmes — strategy meeting card | photo-1454165804606-c3d57bc86b40 | Rawpixel | [unsplash.com/photos/-gWRtKfW2Wo](https://unsplash.com/photos/-gWRtKfW2Wo) |
+| 24 | Entrepreneurship — trust meeting card | photo-1517048676732-d65bc937f952 | Amy Hirschi | [unsplash.com/photos/JKUTrN4ZEzk](https://unsplash.com/photos/JKUTrN4ZEzk) |
+| 25 | Personal Development + Programmes — study corner card | photo-1495474472287-4d71bcdd2085 | Aaron Burden | [unsplash.com/photos/GvuYsAdeXwo](https://unsplash.com/photos/GvuYsAdeXwo) |
+| 26 | Personal Development — notebook card | photo-1450101499163-c8848c66ca85 | Green Chameleon | [unsplash.com/@gchrm](https://unsplash.com/@gchrm) |
+| 27 | Personal Development — group discussion card | photo-1529156069898-49953e39b3ac | You X Ventures | [unsplash.com/photos/HhDx3cCvtWk](https://unsplash.com/photos/HhDx3cCvtWk) |
 
 ## 3. Icons & marks
 
