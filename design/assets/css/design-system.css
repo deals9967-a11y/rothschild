@@ -100,9 +100,11 @@ button {
 ::selection { background: var(--gold); color: var(--navy); }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--navy);   /* gold fails 3:1 on ivory (2.6:1); navy is 14.9:1 */
   outline-offset: 3px;
 }
+.on-dark :focus-visible,
+.mobile-nav :focus-visible { outline-color: var(--gold-bright); }
 
 /* Skip to content — first focusable element */
 .skip-link {
@@ -152,6 +154,7 @@ button {
   max-width: 62ch;
 }
 .lede--center { margin-inline: auto; }
+.on-dark .lede { color: rgba(247, 243, 232, 0.82); }   /* grey on navy was 2.4:1 */
 
 /* Kicker — small caps label with gold rule */
 .kicker {
@@ -259,12 +262,13 @@ h3 { font-size: var(--fs-h3); }
 }
 
 /* WhatsApp — official brand colour, used in fixed bars only */
-.btn--wa { background: var(--wa); color: #FFFFFF; }
+.btn--wa { background: var(--wa); color: var(--navy); }
+.btn--wa .icon { fill: #FFFFFF; }   /* brand glyph stays white; the label carries the contrast */
 .btn--wa:hover { background: #1FBD5A; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35); }
 
 /* Sizes */
 .btn--lg { min-height: 56px; padding: 16px 34px; font-size: 1rem; }
-.btn--sm { min-height: 42px; padding: 9px 20px; font-size: 0.875rem; }
+.btn--sm { min-height: 44px; padding: 9px 20px; font-size: 0.875rem; }
 
 .btn .icon { width: 20px; height: 20px; fill: currentColor; flex: none; }
 
@@ -281,6 +285,8 @@ h3 { font-size: var(--fs-h3); }
   padding-bottom: 3px;
   transition: gap 0.2s var(--ease), color 0.2s var(--ease);
 }
+.link-arrow { position: relative; }
+.link-arrow::before { content: ""; position: absolute; inset: -9px -4px -6px; }   /* 44px hit area, no visual change */
 .link-arrow::after { content: "→"; }
 .link-arrow:hover { gap: 13px; color: var(--gold-deep); }
 .on-dark .link-arrow { color: var(--ivory); border-color: var(--gold-bright); }
@@ -385,8 +391,10 @@ h3 { font-size: var(--fs-h3); }
 }
 .main-nav a {
   position: relative;
-  display: inline-block;
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.005em;
@@ -399,7 +407,7 @@ h3 { font-size: var(--fs-h3); }
   position: absolute;
   left: 0;
   right: 100%;
-  bottom: 3px;
+  bottom: 7px;
   height: 1.5px;
   background: var(--gold);
   transition: right 0.25s var(--ease);
@@ -456,7 +464,7 @@ h3 { font-size: var(--fs-h3); }
 }
 .mobile-nav-links a {
   display: inline-block;
-  padding: 8px 0;
+  padding: 10px 0;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   color: var(--ivory);
@@ -470,9 +478,11 @@ h3 { font-size: var(--fs-h3); }
   border-top: 1px solid var(--line-light);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 0 22px;
 }
 .mobile-nav-secondary a {
+  display: inline-block;
+  padding-block: 11px;
   font-size: 0.9rem;
   color: rgba(247, 243, 232, 0.66);
   text-decoration: none;
@@ -537,9 +547,11 @@ h3 { font-size: var(--fs-h3); }
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 11px;
+  gap: 0;
 }
 .footer-links a {
+  display: inline-block;
+  padding-block: 10px;            /* 44px target */
   font-size: 0.9rem;
   color: rgba(247, 243, 232, 0.78);
   text-decoration: none;
@@ -565,12 +577,14 @@ h3 { font-size: var(--fs-h3); }
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 0 18px;
   list-style: none;
   padding: 0;
 }
 .footer-legal a,
 .footer-legal button {
+  display: inline-block;
+  padding-block: 12px;           /* 44px target */
   color: rgba(247, 243, 232, 0.55);
   font-size: 0.8rem;
   text-decoration: none;
@@ -653,38 +667,40 @@ h3 { font-size: var(--fs-h3); }
    -------------------------------------------------------------------------- */
 .cookie-banner {
   position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 70;
-  width: min(680px, calc(100vw - 32px));
-  background: var(--warm-white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-2);
-  padding: 22px 24px;
   display: none;
-  animation: cookie-in 0.45s var(--ease);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 14px max(20px, calc((100vw - var(--container)) / 2 + 20px)) calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--warm-white);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 28px rgba(11, 31, 58, 0.1);
+  animation: cookie-in 0.4s var(--ease);
 }
-.cookie-banner.is-open { display: block; }
+.cookie-banner.is-open { display: flex; }
 @keyframes cookie-in {
-  from { opacity: 0; transform: translate(-50%, 16px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
 }
 .cookie-banner p {
-  font-size: 0.86rem;
-  line-height: 1.6;
+  flex: 1 1 420px;
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--grey);
+  max-width: 80ch;
 }
 .cookie-banner strong { color: var(--navy); }
 .cookie-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex: 0 0 auto;
   gap: 10px;
-  margin-top: 16px;
 }
-.cookie-actions .btn { flex: 1; min-width: 180px; }
+.cookie-actions .btn { flex: 0 0 auto; min-width: 0; padding-inline: 20px; }
 .btn--cookie-accept { background: var(--navy); color: var(--ivory); }
 .btn--cookie-accept:hover { background: #14294a; }
 .btn--cookie-reject {
@@ -700,7 +716,7 @@ body.cookie-open .mobile-bar { transform: translateY(150%); }
 /* --------------------------------------------------------------------------
    12. RESPONSIVE
    -------------------------------------------------------------------------- */
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .main-nav { display: none; }
   .nav-toggle { display: inline-flex; }
 }
@@ -712,7 +728,8 @@ body.cookie-open .mobile-bar { transform: translateY(150%); }
   .wa-float { display: none; }
   body.has-mobile-bar { padding-bottom: 74px; }
 
-  .cookie-banner { bottom: 88px; }
+  .cookie-actions { width: 100%; }
+  .cookie-actions .btn { flex: 1 1 0; padding-inline: 12px; }
 
   /* Buttons stack full-width in tight columns */
   .btn-group-stack { flex-direction: column; }
