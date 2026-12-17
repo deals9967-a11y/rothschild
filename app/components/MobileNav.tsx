@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   mobileNavPrimary,
   secondaryNav,
   site,
   waLink,
 } from "@/content/site";
+import { Brand } from "./Brand";
 import { WhatsAppIcon } from "./icons";
 
 /**
@@ -16,8 +18,10 @@ import { WhatsAppIcon } from "./icons";
  * backdrop-filter, which would make the header the containing block for
  * this drawer's position:fixed and squeeze it into a header-sized strip.
  *
- * Escape closes, links close, body scroll is locked while open.
- * The burger toggle lives in the header flow (SiteHeader).
+ * Because the drawer (z-58) paints over the real header (z-50), it carries
+ * its own top bar: logo + close (X). Closes on Escape, link tap, logo tap,
+ * any route change (browser back/forward included); body scroll is locked
+ * while open. The burger toggle lives in the header flow (SiteHeader).
  */
 export function MobileNav({
   open,
@@ -27,6 +31,7 @@ export function MobileNav({
   onClose: () => void;
 }) {
   const close = useCallback(() => onClose(), [onClose]);
+  const pathname = usePathname();
 
   useEffect(() => {
     const body = document.body;
@@ -37,6 +42,12 @@ export function MobileNav({
       body.style.overflow = "";
     };
   }, [open]);
+
+  // Close on any route change — covers logo tap, browser back/forward and
+  // programmatic navigation (link taps already close via onClick).
+  useEffect(() => {
+    onClose();
+  }, [pathname, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -49,6 +60,25 @@ export function MobileNav({
 
   return (
     <div className={`mobile-nav${open ? " is-open" : ""}`} id="mobile-nav">
+      <div className="mobile-nav-bar on-dark">
+        <Brand onClick={close} />
+        <button
+          type="button"
+          className="mobile-nav-close"
+          aria-label="Close menu"
+          onClick={close}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+      </div>
       <nav aria-label="Mobile">
         <ul className="mobile-nav-links">
           {mobileNavPrimary.map((link) => (

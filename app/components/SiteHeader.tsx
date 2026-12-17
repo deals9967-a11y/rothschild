@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Brand } from "./Brand";
 import { MobileNav } from "./MobileNav";
 import { primaryNav } from "@/content/site";
@@ -16,6 +16,9 @@ import { primaryNav } from "@/content/site";
  */
 export function SiteHeader() {
   const [navOpen, setNavOpen] = useState(false);
+  // Stable identity: MobileNav closes on route change via an effect keyed
+  // on this callback — an inline arrow would re-fire it on every render.
+  const closeNav = useCallback(() => setNavOpen(false), []);
 
   return (
     <>
@@ -47,7 +50,7 @@ export function SiteHeader() {
           </button>
         </div>
       </header>
-      <MobileNav open={navOpen} onClose={() => setNavOpen(false)} />
+      <MobileNav open={navOpen} onClose={closeNav} />
     </>
   );
 }

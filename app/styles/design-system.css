@@ -457,7 +457,7 @@ h3 { font-size: var(--fs-h3); }
   z-index: 58;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--header-h) + 20px) 26px 26px;
+  padding: 0 26px 26px;
   background: var(--navy);
   opacity: 0;
   visibility: hidden;
@@ -466,6 +466,39 @@ h3 { font-size: var(--fs-h3); }
   overflow-y: auto;
 }
 .mobile-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+
+/* The drawer paints over the real header (z-58 vs z-50), so it carries its
+   own top bar: logo + close (X). Sticky so the X stays reachable after
+   scrolling the link list on short screens. */
+.mobile-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--header-h);
+  flex: none;
+  background: var(--navy);
+}
+.mobile-nav-bar + nav { margin-top: 20px; }
+.mobile-nav-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px; /* optical alignment with the drawer edge */
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+.mobile-nav-close:hover { color: var(--gold-bright); }
+.mobile-nav-close svg { width: 22px; height: 22px; }
 
 .mobile-nav-links {
   list-style: none;

@@ -6,12 +6,13 @@ import Link from "next/link";
  * design-system.css), so the mark follows the header / footer / section
  * context automatically.
  */
-export function Brand() {
+export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link
       className="brand"
       href="/"
       aria-label="Rothschild Brotherhood — home"
+      onClick={onClick}
     >
       <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
