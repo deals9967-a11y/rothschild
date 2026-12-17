@@ -10,6 +10,13 @@ import { initAnalytics } from "@/app/lib/analytics";
  * nothing loads and zero tracking requests are made.
  */
 export function GA4() {
-  useEffect(() => initAnalytics(), []);
+  useEffect(() => {
+    /* The private admin dashboard is never tracked — the owner's own
+       visits must not pollute the reports. */
+    if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
+      return;
+    }
+    return initAnalytics();
+  }, []);
   return null;
 }

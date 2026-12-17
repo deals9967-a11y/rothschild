@@ -141,7 +141,7 @@ export default function EntrepreneurshipPage() {
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/the-one-page-business-plan">
                       The One-Page Business Plan
                     </Link>
                   </h3>
@@ -157,7 +157,7 @@ export default function EntrepreneurshipPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/the-one-page-business-plan"
                 >
                   Read the article
                 </Link>
@@ -165,7 +165,11 @@ export default function EntrepreneurshipPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Who Exactly Buys This? Finding Your Customer</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/who-exactly-buys-this-finding-your-customer">
+                      Who Exactly Buys This? Finding Your Customer
+                    </Link>
+                  </h3>
                   <p>
                     The discipline of defining a customer narrowly enough to
                     serve them extraordinarily — with exercises to sharpen your
@@ -176,13 +180,18 @@ export default function EntrepreneurshipPage() {
                     <span>Module 02</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/who-exactly-buys-this-finding-your-customer"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/unit-economics-before-growth">
                       Unit Economics Before Growth
                     </Link>
                   </h3>
@@ -197,7 +206,7 @@ export default function EntrepreneurshipPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/unit-economics-before-growth"
                 >
                   Read the article
                 </Link>
@@ -205,7 +214,11 @@ export default function EntrepreneurshipPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Cash Is Oxygen: The Basics of Flow</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/cash-is-oxygen-the-basics-of-flow">
+                      Cash Is Oxygen: The Basics of Flow
+                    </Link>
+                  </h3>
                   <p>
                     Profitable companies die of thirst every year. Learn to read
                     the rhythm of money in and money out.
@@ -215,12 +228,21 @@ export default function EntrepreneurshipPage() {
                     <span>Module 04</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/cash-is-oxygen-the-basics-of-flow"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Hiring and Leading the First Five</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/hiring-and-leading-the-first-five">
+                      Hiring and Leading the First Five
+                    </Link>
+                  </h3>
                   <p>
                     The jump from doing to organising — recruiting, delegating
                     and setting standards when everyone wears every hat.
@@ -230,12 +252,21 @@ export default function EntrepreneurshipPage() {
                     <span>Module 05</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/hiring-and-leading-the-first-five"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Founder Ethics: The Long Game</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/founder-ethics-the-long-game">
+                      Founder Ethics: The Long Game
+                    </Link>
+                  </h3>
                   <p>
                     Reputation compounds like capital. How the family dynasties
                     of history treated counterparties — and what it cost or
@@ -246,7 +277,12 @@ export default function EntrepreneurshipPage() {
                     <span>Module 06</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/founder-ethics-the-long-game"
+                >
+                  Read the article
+                </Link>
               </li>
             </ol>
           </div>
@@ -284,7 +320,7 @@ export default function EntrepreneurshipPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Entrepreneurship</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/the-one-page-business-plan">
                     The One-Page Business Plan: A Practical Starting Point
                   </Link>
                 </h3>
@@ -313,7 +349,7 @@ export default function EntrepreneurshipPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Entrepreneurship</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/unit-economics-before-growth">
                     Unit Economics Before Growth
                   </Link>
                 </h3>
@@ -341,7 +377,7 @@ export default function EntrepreneurshipPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Entrepreneurship</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/what-the-court-factors-teach-about-trust">
                     What the Court Factors Teach About Trust
                   </Link>
                 </h3>

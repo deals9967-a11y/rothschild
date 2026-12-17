@@ -723,7 +723,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Origins</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/life-in-the-judengasse">
                     Life in the Judengasse: Frankfurt’s Jewish Lane
                   </Link>
                 </h3>
@@ -780,7 +780,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">War & Peace</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/waterloo-the-legend-vs-the-record">
                     Waterloo: The Legend vs The Record
                   </Link>
                 </h3>
@@ -809,7 +809,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Industry</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/financing-the-railway-age">
                     Financing the Railway Age
                   </Link>
                 </h3>
@@ -837,7 +837,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Estates</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/gout-rothschild-the-great-houses">
                     Goût Rothschild: The Great Houses
                   </Link>
                 </h3>
@@ -865,7 +865,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Wine</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/lafite-mouton-and-the-cellars-at-waddesdon">
                     Lafite, Mouton and the Cellars at Waddesdon
                   </Link>
                 </h3>
@@ -893,7 +893,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Philanthropy</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/giving-as-strategy-the-familys-philanthropy">
                     Giving as Strategy: The Family’s Philanthropy
                   </Link>
                 </h3>
@@ -921,7 +921,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Characters</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/walter-rothschild-and-his-zebras">
                     Walter Rothschild and His Zebras
                   </Link>
                 </h3>
@@ -950,7 +950,7 @@ export default function HistoricalArchivePage() {
               <div className="article-body">
                 <span className="badge badge--gold">Today</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/the-family-in-the-21st-century">
                     The Family in the 21st Century
                   </Link>
                 </h3>

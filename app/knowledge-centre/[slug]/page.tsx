@@ -13,6 +13,8 @@ import { buildMetadata } from "@/app/lib/seo";
 import {
   articles,
   getArticle,
+  fieldHrefs,
+  fieldLabels,
   type Article,
   type ArticleBlock,
 } from "@/content/articles";
@@ -91,6 +93,8 @@ async function ArticleContent({
   if (!article) notFound();
 
   const pageUrl = new URL(`/knowledge-centre/${article.slug}`, site.url).toString();
+  const fieldHref = fieldHrefs[article.field];
+  const fieldLabel = fieldLabels[article.field];
 
   return (
     <>
@@ -133,7 +137,7 @@ async function ArticleContent({
               items={[
                 { label: "Home", href: "/" },
                 { label: "Knowledge Centre", href: "/knowledge-centre" },
-                { label: "Historical Archive", href: "/historical-archive" },
+                { label: fieldLabel, href: fieldHref },
                 { label: article.shortTitle },
               ]}
             />
@@ -183,12 +187,7 @@ async function ArticleContent({
                 </a>
               ))}
             </nav>
-            <p className="side-note">
-              <strong>Sources.</strong> This article draws on Niall Ferguson’s{" "}
-              <em>The House of Rothschild</em>, the Rothschild Archive’s
-              published records and standard reference works. Images via
-              Wikimedia Commons.
-            </p>
+            <p className="side-note">{article.sourcesNote}</p>
           </aside>
 
           <article className="prose prose--drop-cap">
@@ -223,10 +222,14 @@ async function ArticleContent({
           <div className="articles-head">
             <div className="section-head">
               <p className="kicker">Keep Reading</p>
-              <h2 id="related-title">Related from the Archive</h2>
+              <h2 id="related-title">
+                {article.field === "archive"
+                  ? "Related from the Archive"
+                  : `More from ${fieldLabel}`}
+              </h2>
             </div>
-            <Link className="link-arrow" href="/historical-archive">
-              All archive topics
+            <Link className="link-arrow" href={fieldHref}>
+              {article.field === "archive" ? "All archive topics" : "Explore the field"}
             </Link>
           </div>
           <div className="articles-grid">

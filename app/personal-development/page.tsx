@@ -142,7 +142,7 @@ export default function PersonalDevelopmentPage() {
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/the-discipline-ledger-small-habits-compounded">
                       The Discipline Ledger: Small Habits, Compounded
                     </Link>
                   </h3>
@@ -157,7 +157,7 @@ export default function PersonalDevelopmentPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/the-discipline-ledger-small-habits-compounded"
                 >
                   Read the article
                 </Link>
@@ -165,7 +165,11 @@ export default function PersonalDevelopmentPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Deep Attention in a Loud World</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/deep-attention-in-a-loud-world">
+                      Deep Attention in a Loud World
+                    </Link>
+                  </h3>
                   <p>
                     The skill every other skill depends on. Practical routines
                     for protecting focus — drawn from history’s great workers.
@@ -175,12 +179,21 @@ export default function PersonalDevelopmentPage() {
                     <span>Module 02</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/deep-attention-in-a-loud-world"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Thinking in Second Order</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/thinking-in-second-order">
+                      Thinking in Second Order
+                    </Link>
+                  </h3>
                   <p>
                     The habit of asking “and then what?” — how to see one move
                     ahead of your own decisions.
@@ -190,13 +203,18 @@ export default function PersonalDevelopmentPage() {
                     <span>Module 03</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/thinking-in-second-order"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/reading-like-an-investor-in-history">
                       Reading Like an Investor in History
                     </Link>
                   </h3>
@@ -211,7 +229,7 @@ export default function PersonalDevelopmentPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/reading-like-an-investor-in-history"
                 >
                   Read the article
                 </Link>
@@ -219,7 +237,11 @@ export default function PersonalDevelopmentPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Writing to Think, Not to Perform</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/writing-to-think-not-to-perform">
+                      Writing to Think, Not to Perform
+                    </Link>
+                  </h3>
                   <p>
                     The notebook habit of history’s great decision-makers, and
                     how to make it yours in ten minutes a day.
@@ -229,12 +251,21 @@ export default function PersonalDevelopmentPage() {
                     <span>Module 05</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/writing-to-think-not-to-perform"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Leading Without a Title</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/leading-without-a-title">
+                      Leading Without a Title
+                    </Link>
+                  </h3>
                   <p>
                     Influence before authority — how to lead a room you do not
                     own, with integrity intact.
@@ -244,7 +275,12 @@ export default function PersonalDevelopmentPage() {
                     <span>Module 06</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/leading-without-a-title"
+                >
+                  Read the article
+                </Link>
               </li>
             </ol>
           </div>
@@ -282,7 +318,7 @@ export default function PersonalDevelopmentPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Personal Development</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/the-discipline-ledger-small-habits-compounded">
                     The Discipline Ledger: Small Habits, Compounded
                   </Link>
                 </h3>
@@ -310,7 +346,7 @@ export default function PersonalDevelopmentPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Personal Development</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/reading-like-an-investor-in-history">
                     Reading Like an Investor in History
                   </Link>
                 </h3>
@@ -338,7 +374,7 @@ export default function PersonalDevelopmentPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Personal Development</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/the-first-hour-how-historys-great-minds-started-the-day">
                     The First Hour: How History’s Great Minds Started the Day
                   </Link>
                 </h3>

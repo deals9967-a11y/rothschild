@@ -138,7 +138,7 @@ export default function FinancialLiteracyPage() {
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/where-money-goes-a-first-budget">
                       Where Money Goes: A First Budget
                     </Link>
                   </h3>
@@ -154,7 +154,7 @@ export default function FinancialLiteracyPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/where-money-goes-a-first-budget"
                 >
                   Read the article
                 </Link>
@@ -162,7 +162,11 @@ export default function FinancialLiteracyPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Paying Yourself First: Saving Habits</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/paying-yourself-first-saving-habits">
+                      Paying Yourself First: Saving Habits
+                    </Link>
+                  </h3>
                   <p>
                     Why the order of your payday matters more than its size, and
                     how to build an emergency buffer without misery.
@@ -172,13 +176,18 @@ export default function FinancialLiteracyPage() {
                     <span>Module 02</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/paying-yourself-first-saving-habits"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
                   <h3>
-                    <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                    <Link href="/knowledge-centre/assets-and-liabilities-explained-without-jargon">
                       Assets and Liabilities, Explained Without Jargon
                     </Link>
                   </h3>
@@ -193,7 +202,7 @@ export default function FinancialLiteracyPage() {
                 </div>
                 <Link
                   className="link-arrow module-cta"
-                  href="/knowledge-centre/from-the-judengasse-to-five-capitals"
+                  href="/knowledge-centre/assets-and-liabilities-explained-without-jargon"
                 >
                   Read the article
                 </Link>
@@ -201,7 +210,11 @@ export default function FinancialLiteracyPage() {
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Debt: A Tool, Not a Sin</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/debt-a-tool-not-a-sin">
+                      Debt: A Tool, Not a Sin
+                    </Link>
+                  </h3>
                   <p>
                     Interest rates, good leverage and expensive traps — how to
                     tell a loan that builds from a loan that buries.
@@ -211,12 +224,21 @@ export default function FinancialLiteracyPage() {
                     <span>Module 04</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/debt-a-tool-not-a-sin"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Inflation: The Quiet Force</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/inflation-the-quiet-force">
+                      Inflation: The Quiet Force
+                    </Link>
+                  </h3>
                   <p>
                     What purchasing power really means, why cash under the
                     mattress loses yearly, and what history teaches about
@@ -227,12 +249,21 @@ export default function FinancialLiteracyPage() {
                     <span>Module 05</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/inflation-the-quiet-force"
+                >
+                  Read the article
+                </Link>
               </li>
               <li className="module-item">
                 <span className="module-num" aria-hidden="true" />
                 <div className="module-body">
-                  <h3>Time in the Market: Compounding Basics</h3>
+                  <h3>
+                    <Link href="/knowledge-centre/time-in-the-market-compounding-basics">
+                      Time in the Market: Compounding Basics
+                    </Link>
+                  </h3>
                   <p>
                     The mathematics of patience — how compound interest rewards
                     early starters, and why history’s great fortunes were built
@@ -243,7 +274,12 @@ export default function FinancialLiteracyPage() {
                     <span>Module 06</span>
                   </div>
                 </div>
-                <span className="module-soon">Coming soon</span>
+                                <Link
+                  className="link-arrow module-cta"
+                  href="/knowledge-centre/time-in-the-market-compounding-basics"
+                >
+                  Read the article
+                </Link>
               </li>
             </ol>
           </div>
@@ -281,7 +317,7 @@ export default function FinancialLiteracyPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Financial Literacy</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/assets-and-liabilities-explained-without-jargon">
                     Assets and Liabilities, Explained Without Jargon
                   </Link>
                 </h3>
@@ -309,7 +345,7 @@ export default function FinancialLiteracyPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Financial Literacy</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/the-50-30-20-method-a-first-budget-that-sticks">
                     The 50/30/20 Method: A First Budget That Sticks
                   </Link>
                 </h3>
@@ -337,7 +373,7 @@ export default function FinancialLiteracyPage() {
               <div className="article-body">
                 <span className="badge badge--gold">Financial Literacy</span>
                 <h3>
-                  <Link href="/knowledge-centre/from-the-judengasse-to-five-capitals">
+                  <Link href="/knowledge-centre/what-is-compound-interest-really">
                     What Is Compound Interest, Really?
                   </Link>
                 </h3>

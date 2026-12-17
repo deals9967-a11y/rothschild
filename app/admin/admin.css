@@ -1,0 +1,617 @@
+/* ==========================================================================
+   ADMIN DASHBOARD STYLES — app/admin/admin.css
+
+   Same palette as the public site (tokens from design-system.css):
+   ivory surfaces, navy ink, gold reserved for data and actions.
+   Layout is a responsive card grid; charts are SVG styled here.
+   ========================================================================== */
+
+/* ---- hide the public site's floating widgets on dashboard pages ------- */
+body:has(.admin-shell) .wa-float,
+body:has(.admin-shell) .mobile-bar,
+body:has(.admin-shell) .cookie-banner,
+body:has(.admin-login) .wa-float,
+body:has(.admin-login) .mobile-bar,
+body:has(.admin-login) .cookie-banner {
+  display: none !important;
+}
+
+.admin-shell {
+  background: var(--ivory);
+  min-height: 60vh;
+}
+
+.admin {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem);
+  display: grid;
+  gap: 20px;
+}
+
+/* Grid items shrink below their content's min-width (long titles,
+ * nowrap rows) — required on phones or the page overflows sideways.
+ * The same applies to the flex items inside the header/realtime rows. */
+.admin > *,
+.admin-head > *,
+.admin-realtime > * {
+  min-width: 0;
+}
+
+/* ============================ header band ============================== */
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.admin-head-kicker { margin-bottom: 4px; }
+
+.admin-head-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.admin-head-sub {
+  margin-top: 6px;
+  color: var(--grey);
+  font-size: var(--fs-small);
+}
+
+.admin-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-periods {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--warm-white);
+  padding: 4px;
+  gap: 2px;
+}
+
+.admin-period {
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--grey);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.admin-period:hover { color: var(--navy); }
+
+.admin-period.is-active {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.admin-logout {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--warm-white);
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.admin-logout:hover {
+  border-color: var(--gold);
+  background: var(--ivory-dark);
+}
+
+/* ============================ realtime strip =========================== */
+
+.admin-realtime {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.admin-realtime-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(201, 162, 75, 0.55);
+  animation: admin-pulse 2.2s infinite;
+}
+
+@keyframes admin-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(201, 162, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0); }
+}
+
+.admin-realtime-count {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.admin-realtime-count span {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+.admin-realtime-screens {
+  width: 100%;
+  font-size: var(--fs-small);
+  color: var(--grey);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-realtime-badge {
+  margin-left: auto;
+  border: 1px solid var(--line-gold);
+  color: var(--gold-deep);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ============================ KPI cards ================================ */
+
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.admin-kpi {
+  background: var(--warm-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.admin-kpi-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-kpi-value {
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-kpi-foot {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-height: 1.4em;
+}
+
+.admin-kpi-hint {
+  font-size: 0.78rem;
+  color: var(--grey);
+}
+
+.admin-delta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.admin-delta--up {
+  color: #2E5E3A;
+  background: rgba(46, 94, 58, 0.1);
+}
+
+.admin-delta--down {
+  color: #8C3B2E;
+  background: rgba(140, 59, 46, 0.1);
+}
+
+/* ============================ panels & grid ============================= */
+
+.admin-panel {
+  padding: 22px 24px;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-panel-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.admin-panel-note {
+  font-size: var(--fs-small);
+  color: var(--grey);
+}
+
+@media (min-width: 900px) {
+  .admin {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .admin-head,
+  .admin-realtime,
+  .admin-kpis,
+  .admin-error {
+    grid-column: 1 / -1;
+  }
+  .admin-panel { grid-column: span 3; }
+  .admin-panel--wide { grid-column: 1 / -1; }
+  .admin-panel--third { grid-column: span 2; }
+}
+
+/* ============================ chart ==================================== */
+
+.admin-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.admin-chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.admin-chart-tick {
+  fill: var(--grey);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+
+.admin-chart-area {
+  fill: rgba(201, 162, 75, 0.18);
+}
+
+.admin-chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-chart-line--gold { stroke: var(--gold); }
+.admin-chart-line--navy { stroke: var(--navy); }
+
+.admin-legend {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--fs-small);
+  color: var(--grey);
+}
+
+.admin-legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin: 0 6px 0 10px;
+}
+
+.admin-legend-swatch--gold { background: var(--gold); }
+.admin-legend-swatch--navy { background: var(--navy); }
+
+/* ============================ tables =================================== */
+
+/* Data tables scroll horizontally inside their panel on small screens
+   instead of stretching the page. */
+.admin-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 340px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.92rem;
+}
+
+/* Fixed layout: numeric columns take a set width, the text column gets
+   the rest — the numbers can never be pushed off the card. */
+.admin-table th.admin-num {
+  width: 68px;
+}
+
+.admin-page-title,
+.admin-page-path {
+  max-width: 100%;
+}
+
+.admin-table th {
+  text-align: left;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--grey);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+}
+
+/* Phones: tighter cells so both tables fit without scrolling sideways. */
+@media (max-width: 480px) {
+  .admin-table { min-width: 0; font-size: 0.85rem; }
+  .admin-table th,
+  .admin-table td { padding: 8px 6px; }
+  .admin-td-title { max-width: 172px; }
+  .admin-table td { overflow-wrap: anywhere; }
+  .admin-num { font-size: 0.8rem; }
+}
+
+.admin-table td {
+  border-bottom: 1px solid rgba(11, 31, 58, 0.06);
+  padding: 10px;
+  vertical-align: top;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+
+.admin-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-td-title { max-width: 340px; }
+
+.admin-page-title {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-page-path {
+  display: block;
+  color: var(--grey);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-key-badge {
+  margin-left: 8px;
+  border: 1px solid var(--line-gold);
+  color: var(--gold-deep);
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 8px;
+}
+
+/* ============================ bar lists ================================ */
+
+.admin-bars {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.admin-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.admin-bar-name {
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-bar-value {
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-bar-track {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--ivory-dark);
+  overflow: hidden;
+}
+
+.admin-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  min-width: 6px;
+}
+
+/* ============================ errors & states ========================== */
+
+.admin-error {
+  padding: 24px;
+  border-left: 4px solid #8C3B2E;
+}
+
+.admin-error h2 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.admin-error p { color: var(--ink); }
+
+.admin-error-steps {
+  margin: 12px 0 0 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.admin-error code {
+  background: var(--ivory-dark);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+.admin-empty {
+  color: var(--grey);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+.admin-skeleton {
+  min-height: 320px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(100deg, var(--ivory-dark) 40%, var(--warm-white) 50%, var(--ivory-dark) 60%);
+  background-size: 200% 100%;
+  animation: admin-shimmer 1.4s infinite linear;
+}
+
+@keyframes admin-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ============================ login page =============================== */
+
+.admin-login {
+  min-height: calc(100vh - var(--header-h));
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(184, 147, 90, 0.14), transparent 60%),
+    var(--navy-deep);
+}
+
+.admin-login-card {
+  width: min(430px, 100%);
+  background: rgba(247, 243, 232, 0.06);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-card);
+  padding: 36px 34px 30px;
+  display: grid;
+  gap: 14px;
+  box-shadow: var(--shadow-2);
+}
+
+.admin-login-card .brand { color: var(--ivory); }
+
+.admin-login-card .brand-name { color: var(--ivory); }
+
+.admin-login-card h1 {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  color: var(--ivory);
+  margin-top: 10px;
+}
+
+.admin-login-sub {
+  color: rgba(247, 243, 232, 0.72);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.admin-login-form {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-login-label {
+  color: rgba(247, 243, 232, 0.72);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-login-form input {
+  font: inherit;
+  color: var(--ivory);
+  background: rgba(247, 243, 232, 0.08);
+  border: 1px solid var(--line-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.admin-login-form input::placeholder { color: rgba(247, 243, 232, 0.45); }
+
+.admin-login-form input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.admin-login-form .btn--primary {
+  margin-top: 6px;
+  justify-content: center;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-weight: 600;
+  transition: background 0.15s var(--ease);
+}
+
+.admin-login-form .btn--primary:hover { background: var(--gold-bright); }
+
+.admin-login-form .btn--primary:disabled { opacity: 0.6; cursor: wait; }
+
+.admin-login-error {
+  background: rgba(140, 59, 46, 0.25);
+  border: 1px solid rgba(214, 123, 106, 0.4);
+  color: #F3D9D2;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.admin-login-note {
+  color: rgba(247, 243, 232, 0.5);
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 10px;
+}

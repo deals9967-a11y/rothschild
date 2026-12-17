@@ -6,6 +6,14 @@
 
 All the code is done. What remains for you is **plug and play**: apply the patch, create three free accounts, paste five values into the hosting dashboard. This guide walks each step in order — no coding.
 
+> **Update — final delivery (articles + owner dashboard):** the latest patch
+> completes the Knowledge Centre (all 31 articles — every "Coming soon"
+> module is now a full article) and adds the private **owner dashboard** at
+> `/admin`: the client signs in with one password and sees every GA4
+> number — visitors, top articles, WhatsApp clicks, enquiries, countries,
+> live visitors — without ever opening Google Analytics. Setup is one
+> service account + three environment variables: **step 3b** below.
+
 ---
 
 ## 0. Apply the patch
@@ -47,6 +55,11 @@ Everything code-side is ready: zero-config for Next.js 16 + pnpm.
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` (no trailing slash) | After the domain is connected — this one value feeds every canonical URL, the sitemap, robots.txt, llms.txt and all social-share cards |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-…` from step 3 | After you create GA4 |
+| `GA4_PROPERTY_ID` | Numeric property id from step 3b | With the owner dashboard (step 3b) |
+| `GA_SERVICE_ACCOUNT_EMAIL` | Service-account email from step 3b | With the owner dashboard |
+| `GA_PRIVATE_KEY` | Service-account private key from step 3b (a SECRET) | With the owner dashboard |
+| `ADMIN_PASSWORD` | The client's dashboard password (a SECRET — choose a long one) | With the owner dashboard |
+| `ADMIN_SESSION_SECRET` | Any long random string, 32+ chars (a SECRET) | With the owner dashboard |
 | `RESEND_API_KEY` | `re_…` from step 2 | After you create Resend |
 | `CONTACT_TO_EMAIL` | `nathanielphilipderothschild5@gmail.com` | Already the code default — set it anyway so it is visible in one place |
 | `RESEND_FROM` | `Rothschild Brotherhood <onboarding@resend.dev>` | Now; switch to the domain version after Resend DNS (step 2) |
@@ -91,6 +104,56 @@ Redeploy after adding variables (Deployments → ⋯ → Redeploy).
 - `article_read_75` — three-quarters-read articles.
 
 See them under Reports → Realtime during testing, and Explorations → Free form for the weekly view (conversations by section).
+
+---
+
+## 3b. The owner dashboard at `/admin` (15 minutes, one-time)
+
+The client's private analytics view — branded like the site, one password, no Google interface ever needed. It reads the same GA4 property through Google's official **Analytics Data API** (service account, read-only).
+
+**Step 1 — Create the service account (in the same Google Cloud project GA4 uses):**
+
+1. Go to **console.cloud.google.com** with the client's business Google account (the same account that owns the GA4 property).
+2. If there is no project yet: create one, name it `Rothschild Brotherhood`. Google may create one automatically when GA4 was set up — use that.
+3. Menu → **IAM & Admin → Service Accounts → Create service account** → name it `website-dashboard` → Create and Continue → Done.
+4. Open the new service account → **Keys → Add key → Create new key → JSON** → a `.json` file downloads. **Treat this file like a password** — it is the only copy.
+
+**Step 2 — Give the service account read access to the property:**
+
+1. In **Google Analytics** (analytics.google.com) → Admin → **Property access management** → the + button → **Add users**.
+2. Paste the service account's email (it looks like `website-dashboard@project-id.iam.gserviceaccount.com` — it is in the JSON file as `client_email`).
+3. Role: **Viewer** → Notify by email OFF → Add.
+
+**Step 3 — Set the five dashboard variables in Vercel:**
+
+From the downloaded JSON file and the GA4 property page:
+
+| Variable | Where to get it |
+|---|---|
+| `GA4_PROPERTY_ID` | GA4 → Admin → Property details → the **Property ID** (a number like `395192746`, *not* the `G-…` measurement ID) |
+| `GA_SERVICE_ACCOUNT_EMAIL` | the JSON file's `client_email` value |
+| `GA_PRIVATE_KEY` | the JSON file's `private_key` value — paste it as-is, newlines and all |
+| `ADMIN_PASSWORD` | the password you give the client — make it long (a passphrase, not a word) |
+| `ADMIN_SESSION_SECRET` | any long random string, 32+ characters — e.g. run `openssl rand -hex 32` once and paste the output |
+
+Redeploy, then open **`your-domain.com/admin`** → sign in with the password once, bookmark it, done.
+
+**What the client sees (all automatic):**
+
+- **Right now** — live visitors in the last 30 minutes and what they are reading
+- **The numbers** — users, sessions, page views, key events, engaged sessions, average visit time, bounce rate — each with the change vs the previous period (7 / 28 / 90-day switch)
+- **Visitors & sessions per day** — the trend chart
+- **Most-read pages** — which articles actually get read, top of the list first
+- **Tracked events** — `whatsapp_click`, `contact_form_submit`, `article_read_75` plus GA4's automatic events (page_view, scroll, outbound click…), with "key" badges on the ones that matter
+- **Where visitors come from** — channels, devices, countries
+
+Notes for the technically curious:
+
+- The dashboard is excluded from GA4 tracking itself, and excluded from search engines (`robots.txt`, `noindex`, `X-Robots-Tag`).
+- Login is rate-limited (5 wrong tries → 15-minute lock per IP), the session cookie is HttpOnly + signed with HMAC-SHA256, and every API call re-verifies it.
+- GA data is cached for 10 minutes per period so the client can refresh freely without hitting Google's quota.
+
+**Optional but recommended — mark the key events in GA4** (once, so they also stand out inside GA4 itself): GA4 → Admin → Events → find `whatsapp_click`, `contact_form_submit` and `article_read_75` → toggle each **"Mark as key event"**. The dashboard shows them as key events automatically either way.
 
 ---
 
@@ -141,15 +204,23 @@ First real data takes a few days — that is normal indexing latency.
 - [ ] 360 px, 768 px, 1280 px: header, hero, articles, forms, cookie banner, action bar
 - [ ] Mobile menu opens and closes with Escape
 
+**Owner dashboard (`/admin`)**
+- [ ] `your-domain.com/admin` redirects to the sign-in page when not logged in
+- [ ] Sign in with the client's password → the dashboard loads with real GA4 numbers
+- [ ] Wrong password 5× → temporary lock message (wait 15 min, or restart by succeeding after it clears)
+- [ ] "Sign out" returns to the sign-in page; `/admin` now redirects again
+- [ ] The dashboard never appears in Google (robots.txt blocks `/admin`)
+
 ---
 
 ## 7. What is intentionally not in this phase
 
-- **CMS / admin dashboard** — next phase as agreed; content stays in `content/site.ts` + `content/articles.tsx` (typed files, no component edits needed).
+- **Content management** — content stays in `content/site.ts` + `content/article-bodies/*.tsx` (typed files, no component edits needed). The Knowledge Centre is now **complete: 31 full articles** — all modules on every field page link to a real article. The private owner dashboard (analytics) shipped in this phase; a future phase could add editing screens if ever needed.
 - **Payments** — not assessed, per instruction.
 - **Legal review** — the policy texts must still be reviewed by qualified counsel for the US + EU (Sweden/Norway/Denmark) before any paid offering; the refund page describes the current free site and needs updating when paid programmes launch.
 - **Author name** — articles still show "the Editorial Team"; send the real name and it is a one-file change.
 - **Backups** — git repository (code + content) + Vercel's immutable deployment history. An optional weekly GitHub Actions archive can be added later.
+- **Domain name + Google Search Console** — next purchases: the domain (step 1.5 above covers DNS), then step 4 (GSC needs the live domain to verify).
 
 ---
 
@@ -162,6 +233,7 @@ First real data takes a few days — that is normal indexing latency.
 | Domain purchase + DNS (Vercel, GSC TXT, Resend SPF/DKIM) | You + client | 30 min |
 | Resend signup + API key | You | 10 min |
 | GA4 property + Measurement ID | You | 15 min |
+| Dashboard service account + 5 variables (step 3b) | You | 15 min |
 | GSC verification + sitemap | You | 15 min |
 | WhatsApp Business app on the owner's phone | Client | 10 min |
 | Final QA checklist | You | 30 min |
