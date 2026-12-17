@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Image from "next/image";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { ArticleCard } from "@/app/components/ArticleCard";
@@ -15,11 +16,11 @@ import {
 } from "@/content/articles";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Knowledge Centre",
-  description:
-    "Articles and research across history, finance, business and personal growth — written plainly, sourced openly, free to read.",
-};
+  description: "Articles and research across history, finance, business and personal growth — written plainly, sourced openly, free to read.",
+  path: "/knowledge-centre",
+});
 
 type Field = {
   kicker: string;
@@ -71,11 +72,7 @@ export default function KnowledgeCentrePage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Knowledge Centre</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Knowledge Centre" }]} />
           <p className="kicker">Knowledge Centre</p>
           <h1>Articles &amp; Research</h1>
           <p className="lede">

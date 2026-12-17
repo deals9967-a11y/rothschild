@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Terms & Conditions",
-  description:
-    "The terms that apply when you use the Rothschild Brotherhood website.",
-};
+  description: "The terms that apply when you use the Rothschild Brotherhood website.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -13,11 +14,7 @@ export default function TermsPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Terms & Conditions</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]} />
           <p className="kicker">Legal</p>
           <h1>Terms & Conditions</h1>
           <p

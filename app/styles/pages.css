@@ -93,6 +93,16 @@
   backdrop-filter: blur(4px);
 }
 
+/* Byline inside the page hero (article routes) — the hero is a dark band
+   in the default theme, so the meta text is ivory-toned here. The light
+   theme overrides this in app/styles/theme.css. */
+.article-meta--hero {
+  margin-top: 18px;
+  border-top: 0;
+  padding-top: 0;
+  color: rgba(247, 243, 232, 0.72);
+}
+
 /* --------------------------------------------------------------------------
    2. BREADCRUMB
    -------------------------------------------------------------------------- */

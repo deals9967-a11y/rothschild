@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Refund Policy",
-  description:
-    "Everything is free today — and any future paid offering will publish its terms before charging anything.",
-};
+  description: "Everything is free today — and any future paid offering will publish its terms before charging anything.",
+  path: "/refund",
+});
 
 export default function RefundPage() {
   return (
@@ -13,11 +14,7 @@ export default function RefundPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Refund Policy</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Refund Policy" }]} />
           <p className="kicker">Legal</p>
           <h1>Refund Policy</h1>
           <p

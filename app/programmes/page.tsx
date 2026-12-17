@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Link from "next/link";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Educational Programmes",
-  description:
-    "Four guided programmes — financial literacy, entrepreneurship, a history reading circle and young leadership. Self-paced and free during the founding phase.",
-};
+  description: "Four guided programmes — financial literacy, entrepreneurship, a history reading circle and young leadership. Self-paced and free during the founding phase.",
+  path: "/programmes",
+});
 
 /* ---------------------------------------------------------------------------
    Programmes content (typed, inline — Phase 1 CMS)
@@ -96,11 +97,7 @@ export default function ProgrammesPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Educational Programmes</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Educational Programmes" }]} />
           <p className="kicker">Educational Programmes</p>
           <h1>Structured Learning, at Your Pace</h1>
           <p className="lede">

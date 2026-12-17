@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Educational Disclaimer",
-  description:
-    "Independence from the Rothschild family, the limits of educational content, and how we treat myths and sources.",
-};
+  description: "Independence from the Rothschild family, the limits of educational content, and how we treat myths and sources.",
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (
@@ -13,11 +14,7 @@ export default function DisclaimerPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Educational Disclaimer</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Educational Disclaimer" }]} />
           <p className="kicker">Legal</p>
           <h1>Educational Disclaimer</h1>
           <p

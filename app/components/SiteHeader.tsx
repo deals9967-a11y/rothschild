@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Brand } from "./Brand";
 import { MobileNav } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
 import { primaryNav } from "@/content/site";
 
-/** Site header — brand, primary navigation, enquiry CTA, burger (mobile). */
+/** Site header — brand, primary navigation, theme switch, enquiry CTA, burger (mobile). */
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -22,6 +23,7 @@ export function SiteHeader() {
           <span className="header-cta-full">Make an Enquiry</span>
           <span className="header-cta-short">Enquiry</span>
         </Link>
+        <ThemeToggle />
         <MobileNav />
       </div>
     </header>

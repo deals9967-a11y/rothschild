@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Brand tone="footer" />
+            <Brand />
             <p className="footer-slogan">{site.tagline}</p>
             <p className="footer-note">{site.independence}</p>
           </div>

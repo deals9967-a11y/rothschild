@@ -34,9 +34,11 @@ export function CookieBanner() {
   }, []);
 
   const decide = useCallback((value: "accepted" | "rejected") => {
+    /* writeConsent stores the choice and fires CONSENT_CHANGED_EVENT —
+       the analytics loader (app/lib/analytics.ts) updates GA4 Consent
+       Mode v2 immediately, no reload needed. */
     writeConsent(value);
     setOpen(false);
-    /* Phase 2 (connection): dispatch consent to GA4 Consent Mode v2 here. */
   }, []);
 
   if (!open) return null;
@@ -52,8 +54,8 @@ export function CookieBanner() {
         <strong>Cookies on this site.</strong> We use essential cookies to run
         the site and, only with your consent, analytics cookies. You can change
         your choice at any time.{" "}
-        <Link className="link-inline" href="/privacy">
-          Privacy Policy
+        <Link className="link-inline" href="/cookies">
+          Cookie Policy
         </Link>
         .
       </p>

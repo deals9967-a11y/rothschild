@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import "./styles/home.css";
 import { WhatsAppIcon } from "./components/icons";
+import { buildMetadata } from "./lib/seo";
 import { site, waLink } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
+  title: site.name, // the layout title default (no suffix on the home page)
   description: site.description,
-};
+  path: "/",
+});
 
 /* ---------------------------------------------------------------------------
    Home content (typed, inline — Phase 1 CMS)

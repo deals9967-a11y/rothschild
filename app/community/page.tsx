@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Community",
-  description:
-    "Discuss history, money and business in a moderated, respectful space. Voluntary, open and free to read.",
-};
+  description: "Discuss history, money and business in a moderated, respectful space. Voluntary, open and free to read.",
+  path: "/community",
+});
 
 /* ---------------------------------------------------------------------------
    Community content (typed, inline — Phase 1 CMS)
@@ -123,11 +124,7 @@ export default function CommunityPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Community</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Community" }]} />
           <p className="kicker">Community</p>
           <h1>Learn Together, Voluntarily</h1>
           <p className="lede">

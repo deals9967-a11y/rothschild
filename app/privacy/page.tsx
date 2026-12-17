@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Privacy Policy",
-  description:
-    "How we handle personal information on Rothschild Brotherhood, in plain language.",
-};
+  description: "How we handle personal information on Rothschild Brotherhood, in plain language.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -13,11 +14,7 @@ export default function PrivacyPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Privacy Policy</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
           <p className="kicker">Legal</p>
           <h1>Privacy Policy</h1>
           <p

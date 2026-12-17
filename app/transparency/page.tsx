@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Transparency",
-  description:
-    "Our independence, sources, editorial method, funding and corrections policy — stated plainly.",
-};
+  description: "Our independence, sources, editorial method, funding and corrections policy — stated plainly.",
+  path: "/transparency",
+});
 
 export default function TransparencyPage() {
   return (
@@ -15,11 +16,7 @@ export default function TransparencyPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Transparency</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Transparency" }]} />
           <p className="kicker">Transparency</p>
           <h1>Who We Are — and Who We Are Not</h1>
           <p className="lede">

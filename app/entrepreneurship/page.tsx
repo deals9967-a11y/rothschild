@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Link from "next/link";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Entrepreneurship",
-  description:
-    "Study business planning, management, ethics and strategy — practical lessons for building sustainable ventures.",
-};
+  description: "Study business planning, management, ethics and strategy — practical lessons for building sustainable ventures.",
+  path: "/entrepreneurship",
+});
 
 export default function EntrepreneurshipPage() {
   return (
@@ -17,13 +18,7 @@ export default function EntrepreneurshipPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <Link href="/knowledge-centre">Knowledge Centre</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Entrepreneurship</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Knowledge Centre", href: "/knowledge-centre" }, { label: "Entrepreneurship" }]} />
           <p className="kicker">Knowledge Centre — A Field of Study</p>
           <h1>Entrepreneurship</h1>
           <p className="lede">

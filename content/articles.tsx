@@ -339,6 +339,9 @@ export type Article = {
   lede: string;
   description: string; // meta description
   byline: { author: string; date: string; readTime: string };
+  /** ISO date (YYYY-MM-DD) for structured data — the visible date stays
+   * in byline.date. */
+  publishedAt?: string;
   heroImage: ArticleImage;
   heroCaption: ReactNode;
   sections: ArticleSection[];
@@ -368,6 +371,7 @@ export const articles: Article[] = [
       date: "14 December 2026",
       readTime: "9 minute read",
     },
+    publishedAt: "2026-12-14",
     heroImage: {
       src: "/images/judengasse-house.jpg",
       alt: "The Rothschild family's house in the Judengasse in Frankfurt, from an early engraving",

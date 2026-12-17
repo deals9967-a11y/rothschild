@@ -2,13 +2,16 @@
    Cookie consent — shared client-side storage helpers.
    app/lib/consent.ts
 
-   Phase 1 (implementation): stores the visitor's banner decision so the
-   banner is shown once. Phase 2 (connection): the same value gates
-   GA4 loading via Consent Mode v2 — gtag() consent defaults will read
-   from here, so no component changes are needed later.
+   The visitor's banner decision is stored here; the analytics loader
+   (app/lib/analytics.ts) reads it to gate GA4 via Consent Mode v2, and
+   listens for CONSENT_CHANGED_EVENT so a changed decision takes effect
+   immediately — no reload needed.
    ========================================================================== */
 
 export const CONSENT_STORAGE_KEY = "rb-cookie-consent";
+
+/** Fired by the banner whenever the visitor accepts or rejects. */
+export const CONSENT_CHANGED_EVENT = "rb:consent-changed";
 
 export type ConsentValue = "accepted" | "rejected";
 
@@ -25,6 +28,7 @@ export function readConsent(): ConsentValue | null {
 export function writeConsent(value: ConsentValue): void {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: value }));
   } catch {
     /* storage unavailable (private mode) — banner simply re-appears */
   }

@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Link from "next/link";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "About Us",
-  description:
-    "An independent educational community for historical research, financial literacy, entrepreneurship, leadership and personal development.",
-};
+  description: "An independent educational community for historical research, financial literacy, entrepreneurship, leadership and personal development.",
+  path: "/about",
+});
 
 /* ---------------------------------------------------------------------------
    About content (typed, inline — Phase 1 CMS)
@@ -112,11 +113,7 @@ export default function AboutPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">About Us</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
           <p className="kicker">About Us</p>
           <h1>An Independent Home for Curious Minds</h1>
           <p className="lede">

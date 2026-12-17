@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Link from "next/link";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Historical Archive",
-  description:
-    "The documented story of the Rothschild banking family — timeline, topics and sources, with myths clearly labelled as myths.",
-};
+  description: "The documented story of the Rothschild banking family — timeline, topics and sources, with myths clearly labelled as myths.",
+  path: "/historical-archive",
+});
 
 export default function HistoricalArchivePage() {
   return (
@@ -18,11 +19,7 @@ export default function HistoricalArchivePage() {
       <section className="page-hero page-hero--media">
         <div className="container page-hero-inner">
           <div>
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span className="crumb-sep">/</span>
-              <span aria-current="page">Historical Archive</span>
-            </nav>
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Historical Archive" }]} />
             <p className="kicker">Historical Archive</p>
             <h1>The Documented Story of a Banking Family</h1>
             <p className="lede">

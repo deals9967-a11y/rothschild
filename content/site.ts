@@ -3,8 +3,8 @@
    content/site.ts
 
    Single source of truth for navigation, footer links, the WhatsApp
-   conversion channel and the independence statement. Edit values here —
-   no component changes needed.
+   conversion channel, the theme default and the independence statement.
+   Edit values here — no component changes needed.
    ========================================================================== */
 
 export const site = {
@@ -14,17 +14,28 @@ export const site = {
   tagline: "Knowledge builds understanding. Discipline builds legacy.",
   description:
     "An independent educational community for historical research, financial literacy, entrepreneurship, leadership and personal development. Open to all — knowledge before commitment.",
-  url: "https://rothschild-brotherhood.example", // placeholder — production domain pending (connection phase)
+  /** Production origin. Set NEXT_PUBLIC_SITE_URL in the hosting environment
+   * (see .env.example) — canonical URLs, the sitemap, robots.txt, Open
+   * Graph and structured data all build from this single value. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rothschild-brotherhood.example",
   /**
-   * PLACEHOLDER — client's WhatsApp number pending.
-   * Replace this one value and every WhatsApp link on the site updates.
+   * Owner's WhatsApp (client-provided, 17 Dec 2026) — +1 919 579 7060.
+   * One value updates every WhatsApp link on the site.
    */
-  whatsappNumber: "0000000000",
+  whatsappNumber: "19195797060",
+  /**
+   * Theme shown to first-time visitors. "dark" is the approved editorial
+   * design (navy sections on ivory); "light" is the white theme. Visitors
+   * can switch at any time — the choice is remembered per browser.
+   */
+  defaultTheme: "dark" as "dark" | "light",
   whatsappDefaultMessage:
     "Hello, I'd like to know more about Rothschild Brotherhood.",
   independence:
     "An independent educational initiative — not affiliated with, endorsed by or connected to the Rothschild family or its businesses.",
 } as const;
+
+export type Theme = "dark" | "light";
 
 /** Build a WhatsApp deep link with a pre-filled message. */
 export function waLink(message: string = site.whatsappDefaultMessage): string {

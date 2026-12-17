@@ -3,16 +3,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { ArticleReadTracker } from "@/app/components/ArticleReadTracker";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { ArticleCard } from "@/app/components/ArticleCard";
+import { JsonLd } from "@/app/components/JsonLd";
 import { WhatsAppIcon } from "@/app/components/icons";
+import { buildMetadata } from "@/app/lib/seo";
 import {
   articles,
   getArticle,
   type Article,
   type ArticleBlock,
 } from "@/content/articles";
-import { waLink } from "@/content/site";
+import { site, waLink } from "@/content/site";
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -26,10 +30,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  return {
+  return buildMetadata({
     title: article.shortTitle,
     description: article.description,
-  };
+    path: `/knowledge-centre/${article.slug}`,
+    type: "article",
+    image: article.heroImage.src,
+  });
 }
 
 /** Render one typed body block with the article-page DOM. */
@@ -83,33 +90,57 @@ async function ArticleContent({
   const article: Article | undefined = getArticle(slug);
   if (!article) notFound();
 
+  const pageUrl = new URL(`/knowledge-centre/${article.slug}`, site.url).toString();
+
   return (
     <>
+      {/* Article structured data — headline, author, dates, hero image */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.description,
+          image: new URL(article.heroImage.src, site.url).toString(),
+          mainEntityOfPage: pageUrl,
+          author: {
+            "@type": "Organization",
+            name: article.byline.author,
+            url: site.url,
+          },
+          publisher: {
+            "@type": "Organization",
+            name: site.name,
+            logo: {
+              "@type": "ImageObject",
+              url: new URL("/images/brand-mark.png", site.url).toString(),
+            },
+          },
+          ...(article.publishedAt
+            ? {
+                datePublished: article.publishedAt,
+                dateModified: article.publishedAt,
+              }
+            : {}),
+        }}
+      />
+      <ArticleReadTracker slug={article.slug} />
       {/* ================= ARTICLE HERO ================= */}
       <section className="page-hero page-hero--media">
         <div className="container page-hero-inner">
           <div>
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span className="crumb-sep">/</span>
-              <Link href="/knowledge-centre">Knowledge Centre</Link>
-              <span className="crumb-sep">/</span>
-              <Link href="/historical-archive">Historical Archive</Link>
-              <span className="crumb-sep">/</span>
-              <span aria-current="page">{article.shortTitle}</span>
-            </nav>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Knowledge Centre", href: "/knowledge-centre" },
+                { label: "Historical Archive", href: "/historical-archive" },
+                { label: article.shortTitle },
+              ]}
+            />
             <p className="kicker">{article.kicker}</p>
             <h1>{article.title}</h1>
             <p className="lede">{article.lede}</p>
-            <p
-              className="article-meta"
-              style={{
-                borderTop: 0,
-                paddingTop: 0,
-                color: "rgba(247,243,232,.72)",
-                marginTop: "18px",
-              }}
-            >
+            <p className="article-meta article-meta--hero">
               By {article.byline.author} <span className="sep">·</span>{" "}
               {article.byline.date} <span className="sep">·</span>{" "}
               {article.byline.readTime}

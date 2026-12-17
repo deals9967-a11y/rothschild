@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import Link from "next/link";
 import { ContinueBand } from "@/app/components/ContinueBand";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Financial Literacy",
-  description:
-    "Money explained plainly — budgeting, saving, assets, risk and long-term planning. Education, never financial advice.",
-};
+  description: "Money explained plainly — budgeting, saving, assets, risk and long-term planning. Education, never financial advice.",
+  path: "/financial-literacy",
+});
 
 export default function FinancialLiteracyPage() {
   return (
@@ -17,13 +18,7 @@ export default function FinancialLiteracyPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <Link href="/knowledge-centre">Knowledge Centre</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Financial Literacy</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Knowledge Centre", href: "/knowledge-centre" }, { label: "Financial Literacy" }]} />
           <p className="kicker">Knowledge Centre — A Field of Study</p>
           <h1>Financial Literacy</h1>
           <p className="lede">

@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/app/components/Breadcrumb";
+import { buildMetadata } from "@/app/lib/seo";
 import { WhatsAppIcon } from "@/app/components/icons";
 import { waLink, waMessages } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Thank You",
-  description:
-    "Your enquiry is on its way — a person from the editorial team will read it and reply.",
-};
+  description: "Your enquiry is on its way — a person from the editorial team will read it and reply.",
+  path: "/thank-you",
+  // A confirmation page should never appear in search results.
+  robots: { index: false, follow: false },
+});
 
 export default function ThankYouPage() {
   return (
@@ -15,13 +18,7 @@ export default function ThankYouPage() {
       {/* ================= PAGE HERO ================= */}
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="crumb-sep">/</span>
-            <Link href="/contact">Contact</Link>
-            <span className="crumb-sep">/</span>
-            <span aria-current="page">Thank You</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }, { label: "Thank You" }]} />
           <p className="kicker">Enquiry Received</p>
           <h1>Thank You — Your Message Is on Its Way.</h1>
           <p className="lede">

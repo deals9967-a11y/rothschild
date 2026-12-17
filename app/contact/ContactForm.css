@@ -1,0 +1,42 @@
+/* Contact form helpers — app/contact/ContactForm.css
+
+   .hp-field is the honeypot: visually and assistively hidden, but present
+   in the DOM so spam bots fill it (humans never see or focus it). The
+   server action silently discards any submission where it is not empty. */
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Inline field error (below an input) */
+.form-error {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #A63D2F;
+}
+
+/* General error box — includes the WhatsApp fallback when relevant */
+.form-alert {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 14px 18px;
+  border: 1px solid rgba(166, 61, 47, 0.35);
+  border-left: 2px solid #A63D2F;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--warm-white);
+}
+.form-alert p {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
