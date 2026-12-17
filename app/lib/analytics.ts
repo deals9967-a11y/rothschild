@@ -33,7 +33,15 @@ export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? nu
 
 function push(...args: unknown[]): void {
   window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push(args);
+  if (args.length === 0) return; /* nothing to queue */
+  /* gtag.js only honors items pushed as `arguments`-objects — the exact
+     shape Google's official `function gtag(){ dataLayer.push(arguments) }`
+     produces. Plain arrays are silently ignored (verified against the live
+     site: array pushes never sent a single hit; arguments-style did), which
+     is why no visit ever reached GA4. `arguments` here IS the arguments
+     object of this call, carrying the same values as `args`. */
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
 }
 
 /** Send a GA4 event — a safe no-op while gtag is not installed. */
