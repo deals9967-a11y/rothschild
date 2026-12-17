@@ -138,7 +138,7 @@ async function fetchTimeseries(days: number) {
       { name: "screenPageViews" },
     ],
     dateRanges: [{ startDate: isoDaysAgo(days - 1), endDate: "today" }],
-    orderBys: [{ dimension: { name: "date" } }],
+    orderBys: [{ dimension: { dimensionName: "date" } }],
     limit: 400,
   });
   if (!result.ok) return result;
