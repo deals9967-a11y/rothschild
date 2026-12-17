@@ -1,8 +1,10 @@
 /* Contact form helpers — app/contact/ContactForm.css
 
-   .hp-field is the honeypot: visually and assistively hidden, but present
+   .hp-field is the honeypot: visually and assistively hidden, readonly
+   (browsers/password managers don't autofill readonly fields), but present
    in the DOM so spam bots fill it (humans never see or focus it). The
-   server action silently discards any submission where it is not empty. */
+   server action rejects any submission where it is not empty — with a
+   friendly retryable message, never silence. */
 
 .hp-field {
   position: absolute;

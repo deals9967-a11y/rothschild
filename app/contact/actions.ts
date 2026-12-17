@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { sendEnquiryEmail } from "./email";
-import { initialContactState, type ContactFormState } from "./state";
+import { type ContactFormState } from "./state";
 
 /* ==========================================================================
    Enquiry handling — app/contact/actions.ts
@@ -12,8 +12,13 @@ import { initialContactState, type ContactFormState } from "./state";
    form shows inline errors and pending states (app/contact/ContactForm.tsx).
 
    Spam protection (tier 1 — zero friction for humans):
-   - honeypot: a "website" field hidden by CSS; bots fill it, humans never do
-   - time trap: submissions under 3 s after mount are bots (JS sets the time)
+   - honeypot: a readonly "website" field hidden off-screen; browsers can't
+     autofill it, bots fill it, humans never see it
+   - time trap: submissions under 2 s after the visitor's FIRST interaction
+     with a field are machine-paced (JS stamps that moment, not page load)
+   Both traps answer with a friendly retryable message — a real person is
+   never left staring at nothing (the stamp stays at the first touch, so
+   their next attempt goes through).
    - strict validation: every field capped and whitelisted (zod)
    Tier 2 (only if real spam ever appears): per-IP rate limiting, Turnstile.
    ========================================================================== */
@@ -30,15 +35,29 @@ export async function submitEnquiry(
   _prev: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
-  /* Honeypot: filled only by bots. Pretend success — nothing is sent. */
+  /* Honeypot: filled only by bots (readonly keeps browsers/password
+     managers from autofilling it). Retryable message, never silence. */
   if ((formData.get("website") as string | "")?.trim() !== "") {
-    return initialContactState;
+    return {
+      status: "error",
+      message:
+        "We couldn't accept that submission — please review your details and press Send Enquiry again.",
+      errors: {},
+    };
   }
 
-  /* Time trap: mounted timestamp set by the client form. */
-  const mountedAt = Number(formData.get("t") ?? 0);
-  if (Number.isFinite(mountedAt) && mountedAt > 0 && Date.now() - mountedAt < 3000) {
-    return initialContactState; /* too fast to be human — silent discard */
+  /* Time trap: the client stamps the visitor's first interaction with a
+     real field. Anything faster than 2 s from that touch to submit is
+     machine-paced. The stamp never moves, so a genuine person's retry
+     (2 s later at the earliest) always goes through. */
+  const firstTouchAt = Number(formData.get("t") ?? 0);
+  if (Number.isFinite(firstTouchAt) && firstTouchAt > 0 && Date.now() - firstTouchAt < 2000) {
+    return {
+      status: "error",
+      message:
+        "That was quicker than we expected — please take a moment to review your message, then press Send Enquiry again.",
+      errors: {},
+    };
   }
 
   const consent = formData.get("consent");
