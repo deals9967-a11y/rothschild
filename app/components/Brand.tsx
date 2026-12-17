@@ -3,8 +3,8 @@ import Link from "next/link";
 /**
  * Brand lockup — circular monogram + wordmark.
  * Colours are driven by CSS (currentColor + the .brand-mark rules in
- * design-system.css), so the mark follows the header / footer / theme
- * context automatically — dark theme, white theme, both.
+ * design-system.css), so the mark follows the header / footer / section
+ * context automatically.
  */
 export function Brand() {
   return (

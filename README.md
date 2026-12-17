@@ -30,23 +30,22 @@ analytics stays off, and the contact form shows its WhatsApp fallback.
 
 ```
 app/
-├── layout.tsx            # shell: self-hosted local fonts (app/fonts), theme boot
-│                        #   script, header, footer, WhatsApp float, mobile action
-│                        #   bar, cookie banner, GA4 (consent-gated), Organization
+├── layout.tsx            # shell: self-hosted local fonts (app/fonts), header,
+│                        #   footer, WhatsApp float, mobile action bar,
+│                        #   cookie banner, GA4 (consent-gated), Organization
 │                        #   + WebSite structured data
 ├── page.tsx             # Home
 ├── sitemap.ts           # /sitemap.xml — generated from routes + articles
 ├── robots.ts            # /robots.txt
 ├── llms.txt/route.ts    # /llms.txt — site inventory for AI assistants
 ├── not-found.tsx        # branded 404
-├── styles/              # the approved design CSS + theme.css (white theme)
+├── styles/              # the approved design CSS
 ├── components/           # SiteHeader, SiteFooter, MobileNav, CookieBanner,
 │                        #   WhatsAppFloat, MobileActionBar, ContinueBand,
-│                        #   ThemeToggle, Breadcrumb (+ JSON-LD), GA4, …
+│                        #   Breadcrumb (+ JSON-LD), GA4, …
 ├── lib/consent.ts       # cookie-consent storage → gates GA4 (Consent Mode v2)
 ├── lib/analytics.ts     # GA4 loader + whatsapp_click / form / read events
 ├── lib/seo.ts           # buildMetadata: canonical + OG + Twitter, one helper
-├── lib/theme.ts         # dark / white theme storage (toggle in header+drawer)
 ├── fonts/               # vendored variable fonts (latin subset, no CDN)
 ├── about/ community/ contact/ thank-you/ transparency/
 ├── historical-archive/  # timeline, key figures, record vs legend
@@ -55,7 +54,7 @@ app/
 └── privacy/ terms/ refund/ disclaimer/ cookies/     # legal pages
 content/
 ├── site.ts              # navigation, footer, WhatsApp number + per-context
-│                        #   messages, theme default, independence statement
+│                        #   messages, independence statement
 └── articles.tsx         # article cards + full article bodies (typed content)
 app/contact/
 ├── actions.ts           # server action: zod validation, honeypot, time trap
@@ -67,21 +66,12 @@ scripts/fetch-images.sh  # downloads/refreshes every image asset
 scripts/generate-og.py   # regenerates the OG card + brand mark
 ```
 
-## Themes
-
-Two themes ship: **dark** (default — the approved editorial design) and
-**light** (the white theme). Visitors switch via the header button (or the
-mobile drawer); the choice persists per browser and applies before first
-paint (no flash). To make white the default, change `defaultTheme` to
-`"light"` in `content/site.ts` — one line.
-
 ## Content editing (Phase 1 CMS)
 
 All content lives in **typed content files** — no component changes needed:
 
 - `content/site.ts` — navigation, footer links, the WhatsApp number and
-  per-context pre-filled messages, the theme default, the independence
-  statement.
+  per-context pre-filled messages, the independence statement.
 - `content/articles.tsx` — article cards (per field) and full article bodies;
   the `/knowledge-centre/[slug]` route, the sitemap and llms.txt render
   from here. Adding an article: add a card with `slug` + an entry in

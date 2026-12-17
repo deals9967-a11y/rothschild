@@ -74,6 +74,10 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;          /* hide the page scrollbar (right edge) … */
+}
+html::-webkit-scrollbar {
+  display: none;                 /* … but scrolling stays fully active */
 }
 
 body {
@@ -372,8 +376,7 @@ h3 { font-size: var(--fs-h3); }
 }
 .brand-mark { width: 44px; height: 44px; flex: none; }
 /* Monogram colours follow context: gold rings, navy letters on light
-   surfaces; bright gold + ivory on dark bands (theme.css overrides the
-   dark-band colours for the white theme). */
+   surfaces; bright gold + ivory on dark bands. */
 .brand-mark { color: var(--gold); }
 .brand-mark text { fill: var(--navy); }
 .on-dark .brand-mark { color: var(--gold-bright); }
@@ -425,35 +428,6 @@ h3 { font-size: var(--fs-h3); }
 
 /* Header enquiry button — short label on very small screens */
 .header-cta .header-cta-short { display: none; }
-
-/* Theme toggle — dark (approved design) / white theme switch, header + drawer */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 44px;               /* same target as the burger */
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  color: var(--navy);
-  background: transparent;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-.theme-toggle:hover {
-  border-color: var(--gold);
-  background: rgba(184, 147, 90, 0.1);
-}
-.theme-toggle svg { width: 18px; height: 18px; }
-
-/* Labeled variant — mobile drawer */
-.theme-toggle--labeled {
-  width: 100%;
-  gap: 10px;
-  min-height: 48px;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
 
 /* Burger (mobile + tablet) */
 .nav-toggle {

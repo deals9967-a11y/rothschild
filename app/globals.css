@@ -6,7 +6,6 @@
    1. Tailwind (utilities + preflight)
    2. Design system (tokens, buttons, header, footer, shared components)
    3. Inner-page components (page hero, breadcrumb, prose, timeline, forms…)
-   4. White theme layer (html[data-theme="light"] overrides)
 
    Page-specific layout lives next to the page that needs it
    (e.g. app/styles/home.css is imported by the home page only).
@@ -17,7 +16,6 @@
 @import "tailwindcss";
 @import "./styles/design-system.css";
 @import "./styles/pages.css";
-@import "./styles/theme.css";
 
 /* Brand monogram inside the SVG mark uses the serif token. */
 .brand-mark text {

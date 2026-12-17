@@ -8,7 +8,6 @@ import {
   site,
   waLink,
 } from "@/content/site";
-import { ThemeToggle } from "./ThemeToggle";
 import { WhatsAppIcon } from "./icons";
 
 /**
@@ -73,7 +72,6 @@ export function MobileNav() {
           </div>
         </nav>
         <div className="mobile-nav-actions">
-          <ThemeToggle labeled />
           <Link className="btn btn--primary btn--lg" href="/contact" onClick={close}>
             Make an Enquiry
           </Link>

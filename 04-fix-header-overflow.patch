@@ -1,0 +1,62 @@
+From f69416eeb0ac313f01759043c2b5fc7a2e6cd1b5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 07:44:29 +0000
+Subject: [PATCH] fix(header): stop header overflowing the viewport (horizontal
+ scrollbar)
+
+The header holds brand + nav + CTA + theme toggle (+ burger), but the flex gap was
+clamp(28px, 4vw, 60px). Between 1200px and about 1520px, and below 480px, the last
+button (theme toggle / burger) was pushed past the right edge, so the page scrolled
+sideways.
+
+- header gap: clamp(12px, 1.6vw, 28px); nav gap: clamp(14px, 1.7vw, 30px)
+- header children may shrink (min-width: 0)
+- under 600px hide the header Enquiry pill (the bottom bar already has it)
+- under 360px hide the header theme toggle (the drawer has the labelled one)
+---
+ app/styles/design-system.css | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/app/styles/design-system.css b/app/styles/design-system.css
+index 253202a..57797db 100644
+--- a/app/styles/design-system.css
++++ b/app/styles/design-system.css
+@@ -359,9 +359,12 @@ h3 { font-size: var(--fs-h3); }
+ .header-inner {
+   display: flex;
+   align-items: center;
+-  gap: clamp(28px, 4vw, 60px);
++  /* Fluid and modest: the header holds brand + nav + CTA + theme toggle (+ burger),
++     so a wide gap here pushed the last button past the viewport edge (horizontal scrollbar). */
++  gap: clamp(12px, 1.6vw, 28px);
+   min-height: var(--header-h);
+ }
++.header-inner > * { min-width: 0; }
+ 
+ .brand {
+   display: inline-flex;
+@@ -393,7 +396,7 @@ h3 { font-size: var(--fs-h3); }
+ .main-nav ul {
+   display: flex;
+   align-items: center;
+-  gap: clamp(20px, 2.4vw, 36px);
++  gap: clamp(14px, 1.7vw, 30px);
+   list-style: none;
+   padding: 0;
+ }
+@@ -1057,3 +1060,12 @@ body.cookie-open .mobile-bar { transform: translateY(150%); }
+     transition-duration: 0.01ms !important;
+   }
+ }
++
++/* Keep the header inside the viewport on small screens.
++   The mobile drawer has the labelled theme switch, and the bottom bar has Enquiry. */
++@media (max-width: 599px) {
++  .header-cta { display: none; }
++}
++@media (max-width: 359px) {
++  .header-inner > .theme-toggle { display: none; }
++}
+-- 
+2.43.0
+

@@ -117,21 +117,7 @@ First real data takes a few days — that is normal indexing latency.
 
 ---
 
-## 6. Themes — defaults and the one-line switch
-
-The site ships with **two themes**: **dark** (the approved editorial design, default) and **light** (the white theme — white pages, navy text, gold accents, all sections converted). Visitors switch via the round button in the header (sun/moon) or the button in the mobile menu; the choice is remembered per browser.
-
-To make the **white theme the default** instead: open `content/site.ts`, change:
-
-```ts
-defaultTheme: "dark" as "dark" | "light",
-```
-
-to `"light"` — one line, every first visit opens white.
-
----
-
-## 7. Final QA checklist (30 minutes, on the production URL)
+## 6. Final QA checklist (30 minutes, on the production URL)
 
 **Contact form**
 - [ ] Submit a valid enquiry → branded email arrives at the owner's address; subject = topic + origin; Reply-To = the visitor's address
@@ -145,10 +131,6 @@ to `"light"` — one line, every first visit opens white.
 - [ ] Reject → no GA cookies (check Application → Cookies); content fully usable
 - [ ] Footer "Cookie Settings" reopens the banner; changing the decision applies live
 
-**Theme**
-- [ ] Toggle dark ↔ white on the homepage, an inner page and an article — no flash on reload (the stored theme applies before paint)
-- [ ] Mobile menu opens, contains the theme button, closes with Escape
-
 **SEO + performance**
 - [ ] `your-domain.com/sitemap.xml`, `/robots.txt`, `/llms.txt` load; sitemap has 0 errors in GSC
 - [ ] Share a page link on WhatsApp/social → the branded card (navy, gold, tagline) shows
@@ -157,10 +139,11 @@ to `"light"` — one line, every first visit opens white.
 
 **Responsive spot-check**
 - [ ] 360 px, 768 px, 1280 px: header, hero, articles, forms, cookie banner, action bar
+- [ ] Mobile menu opens and closes with Escape
 
 ---
 
-## 8. What is intentionally not in this phase
+## 7. What is intentionally not in this phase
 
 - **CMS / admin dashboard** — next phase as agreed; content stays in `content/site.ts` + `content/articles.tsx` (typed files, no component edits needed).
 - **Payments** — not assessed, per instruction.

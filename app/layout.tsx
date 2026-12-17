@@ -58,20 +58,13 @@ export const metadata: Metadata = {
   },
 };
 
-/* Applies the visitor's stored theme before the first paint — no flash.
-   Mirrors app/lib/theme.ts (storage key + values). */
-const THEME_BOOT = `try{var t=localStorage.getItem("rb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme={site.defaultTheme}
-      suppressHydrationWarning
       className={`${playfair.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="has-mobile-bar">
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

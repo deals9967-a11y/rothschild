@@ -93,9 +93,8 @@
   backdrop-filter: blur(4px);
 }
 
-/* Byline inside the page hero (article routes) — the hero is a dark band
-   in the default theme, so the meta text is ivory-toned here. The light
-   theme overrides this in app/styles/theme.css. */
+/* Byline inside the page hero (article routes) — the hero is a dark band,
+   so the meta text is ivory-toned here. */
 .article-meta--hero {
   margin-top: 18px;
   border-top: 0;
