@@ -22,7 +22,7 @@ pnpm build && pnpm start       # production build
 pnpm lint
 ```
 
-Copy `.env.example` to see the environment variables (site URL, GA4, Resend).
+Copy `example.env` to see the environment variables (site URL, GA4, Resend).
 Everything is optional in development — with none set, the site runs fully,
 analytics stays off, and the contact form shows its WhatsApp fallback.
 
@@ -83,7 +83,7 @@ All content lives in **typed content files** — no component changes needed:
   domain is confirmed; set it in the hosting dashboard and every canonical,
   sitemap, OG and structured-data URL follows.
 - Author shown as "the Editorial Team" (real author name pending).
-- Contact form delivery needs `RESEND_API_KEY` (see `.env.example`); until
+- Contact form delivery needs `RESEND_API_KEY` (see `example.env`); until
   it is set the form shows its WhatsApp fallback and nothing is lost.
 
 ## Go-live checklist (the console-side steps)

@@ -15,7 +15,7 @@ export const site = {
   description:
     "An independent educational community for historical research, financial literacy, entrepreneurship, leadership and personal development. Open to all — knowledge before commitment.",
   /** Production origin. Set NEXT_PUBLIC_SITE_URL in the hosting environment
-   * (see .env.example) — canonical URLs, the sitemap, robots.txt, Open
+   * (see example.env) — canonical URLs, the sitemap, robots.txt, Open
    * Graph and structured data all build from this single value. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rothschild-brotherhood.example",
   /**

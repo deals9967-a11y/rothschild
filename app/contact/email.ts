@@ -2,7 +2,7 @@
    Enquiry email — Resend integration + the branded template.
    app/contact/email.ts
 
-   Environment (set in the hosting dashboard — see .env.example):
+   Environment (set in the hosting dashboard — see example.env):
    - RESEND_API_KEY    required — without it the form returns a friendly
                        "not configured" state, so nothing is lost silently
    - CONTACT_TO_EMAIL  where enquiries go (defaults to the client's address)
