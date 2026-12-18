@@ -17,7 +17,7 @@ export const site = {
   /** Production origin. Set NEXT_PUBLIC_SITE_URL in the hosting environment
    * (see example.env) — canonical URLs, the sitemap, robots.txt, Open
    * Graph and structured data all build from this single value. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rothschild-brotherhood.example",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.rothschildbrotherhood.com/",
   /**
    * Owner's WhatsApp (client-provided, 17 Dec 2026) — +1 919 579 7060.
    * One value updates every WhatsApp link on the site.
