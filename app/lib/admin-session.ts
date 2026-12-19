@@ -1,11 +1,18 @@
 /* ==========================================================================
-   ADMIN SESSION — signed cookie tokens
+   ADMIN SESSION — signed cookie tokens with a password generation claim
    app/lib/admin-session.ts
 
    A dependency-free session token: base64url(payload).base64url(HMAC-
    SHA256(payload, secret)). Implemented with Web Crypto only, so the
    exact same code verifies in the Edge-runtime proxy and in Node route
    handlers / server actions.
+
+   v2 payloads carry `gen` — the password generation the session was
+   issued under. Changing the password bumps the generation and every
+   older session is rejected (verifySessionToken reports the token's
+   generation; callers compare it with the live one from the settings
+   store). v1 tokens issued before the upgrade count as generation 0 and
+   stay valid until the first password change.
 
    Environment:
    - ADMIN_SESSION_SECRET  — a long random string (32+ chars). Without it,
@@ -18,7 +25,9 @@ export const SESSION_COOKIE = "rb_admin_session";
 /** Sessions last 12 hours; the client can simply log in again. */
 export const SESSION_TTL_SECONDS = 12 * 60 * 60;
 
-type SessionPayload = { v: 1; iat: number; exp: number };
+type SessionPayload = { v: 2; iat: number; exp: number; gen: number };
+
+export type VerifiedSession = { valid: boolean; gen: number };
 
 function toBase64Url(bytes: Uint8Array): string {
   let binary = "";
@@ -58,33 +67,42 @@ export function sessionConfigured(): boolean {
   return typeof secret === "string" && secret.length >= 16;
 }
 
-/** Issue a session token for the admin user. */
-export async function createSessionToken(): Promise<string> {
+/** Issue a session token for the admin user, bound to a password generation. */
+export async function createSessionToken(gen: number): Promise<string> {
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!secret) throw new Error("ADMIN_SESSION_SECRET is not set");
   const now = Math.floor(Date.now() / 1000);
-  const payload: SessionPayload = { v: 1, iat: now, exp: now + SESSION_TTL_SECONDS };
+  const payload: SessionPayload = { v: 2, iat: now, exp: now + SESSION_TTL_SECONDS, gen };
   const body = toBase64Url(encoder.encode(JSON.stringify(payload)));
   const signature = await hmac(body, secret);
   return `${body}.${signature}`;
 }
 
-/** Verify a session token; true only when signature and expiry pass. */
-export async function verifySessionToken(token: string | undefined | null): Promise<boolean> {
+/**
+ * Verify a session token: signature and expiry first, then report the
+ * token's password generation so callers can compare it against the
+ * live generation in the settings store.
+ */
+export async function verifySessionToken(
+  token: string | undefined | null,
+): Promise<VerifiedSession> {
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!token || !secret) return false;
+  if (!token || !secret) return { valid: false, gen: 0 };
   const dot = token.lastIndexOf(".");
-  if (dot <= 0) return false;
+  if (dot <= 0) return { valid: false, gen: 0 };
   const body = token.slice(0, dot);
   const signature = token.slice(dot + 1);
   try {
     const expected = await hmac(body, secret);
-    if (!safeEqual(expected, signature)) return false;
-    const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as SessionPayload;
-    if (payload.v !== 1 || typeof payload.exp !== "number") return false;
-    return payload.exp > Math.floor(Date.now() / 1000);
+    if (!safeEqual(expected, signature)) return { valid: false, gen: 0 };
+    const raw = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as Partial<SessionPayload>;
+    const expiresAt = typeof raw.exp === "number" ? raw.exp : 0;
+    if (expiresAt <= Math.floor(Date.now() / 1000)) return { valid: false, gen: 0 };
+    /* v1 tokens (pre-generation sessions) count as generation 0. */
+    const gen = typeof raw.gen === "number" ? raw.gen : 0;
+    return { valid: true, gen };
   } catch {
-    return false;
+    return { valid: false, gen: 0 };
   }
 }
 

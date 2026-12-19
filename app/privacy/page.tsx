@@ -91,12 +91,18 @@ export default function PrivacyPage() {
                 <li>
                   <strong>Technical basics</strong> — essential cookies that
                   make the site work, and (only if you consent) anonymised
-                  analytics that help us understand which articles are read.
+                  analytics that help us understand which articles are read,
+                  plus — separately and only if you consent — advertising
+                  cookies used to measure campaigns we run (see the{" "}
+                  <Link className="link-inline" href="/cookies">Cookie
+                  Policy</Link>).
                 </li>
               </ul>
               <p>
-                We do not collect sensitive categories of personal data, we do
-                not sell data, and we do not run advertising trackers.
+                We do not collect sensitive categories of personal data and we
+                do not sell data. Advertising cookies load only with your
+                separate marketing consent and only to measure our own
+                campaigns.
               </p>
               <h2 id="pp-3">3. Why we use it (the legal basis)</h2>
 
@@ -104,9 +110,10 @@ export default function PrivacyPage() {
                 We use your enquiry details to respond to you — because you
                 asked us to (GDPR: performance of a request; where applicable
                 under US state laws: the business purpose of responding to your
-                inquiry). Analytics run only with your consent, which you can
-                give or refuse in the cookie banner without affecting your
-                access to the site.
+                inquiry). Analytics and advertising cookies both run only with
+                your consent, which you can give or refuse — independently —
+                in the cookie banner without affecting your access to the
+                site.
               </p>
               <h2 id="pp-4">4. How long we keep it</h2>
 

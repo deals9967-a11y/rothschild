@@ -33,6 +33,23 @@ export type DashboardData = {
   pages: { title: string; path: string; views: number; users: number }[];
   events: { name: string; count: number; keyEvents: number }[];
   channels: { name: string; sessions: number; users: number }[];
+  /** Sources (sessionSourceMedium) follow the selected period. */
+  sources: { name: string; sessions: number; users: number; keyEvents: number }[];
+  /** Campaigns (sessionCampaignName) follow the selected period. Rows for
+      direct/not-set traffic are filtered out — this table is about
+      campaigns, not about generic traffic. */
+  campaigns: {
+    name: string;
+    sessions: number;
+    users: number;
+    keyEvents: number;
+    adClicks: number | null;
+    adCost: number | null;
+    costPerKeyEvent: number | null;
+  }[];
+  /** False when Google Ads cost metrics were unavailable for this
+      property (no Ads link yet) — the cost columns are hidden. */
+  campaignAdsMetrics: boolean;
   devices: { name: string; sessions: number; share: number }[];
   countries: { name: string; users: number }[];
   realtime: { activeUsers: number; screens: { name: string; users: number }[] };
@@ -212,6 +229,94 @@ async function fetchChannels() {
   };
 }
 
+/** Traffic sources (sessionSourceMedium) for the selected period — the
+    detailed “where do visitors come from” view, e.g. google / organic,
+    google / cpc (Google Ads), whatsapp / referral, direct / none. */
+async function fetchSources(days: number) {
+  const result = await report({
+    dimensions: [{ name: "sessionSourceMedium" }],
+    metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "keyEvents" }],
+    dateRanges: [{ startDate: isoDaysAgo(days - 1), endDate: "today" }],
+    orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+    limit: 10,
+  });
+  if (!result.ok) return result;
+  return {
+    ok: true as const,
+    sources: result.rows.map((row) => ({
+      name: row.dims[0] ?? "—",
+      sessions: parseNumber(row.metrics[0]),
+      users: parseNumber(row.metrics[1]),
+      keyEvents: parseNumber(row.metrics[2]),
+    })),
+  };
+}
+
+/* Campaign rows that are not really campaigns. "(direct)" and "(not set)"
+   carry no campaign information — they are noise in this table. */
+const NON_CAMPAIGNS = new Set(["(direct)", "(not set)"]);
+
+/** Campaign performance for the selected period. Google Ads campaigns
+    appear automatically once the Ads account is linked to GA4 and
+    auto-tagging is on; manual UTM campaigns appear from their
+    utm_campaign values. Cost metrics are requested too, but not every
+    property can return them (no Ads link yet) — in that case the table
+    degrades to sessions/users/key events instead of failing. */
+async function fetchCampaigns(days: number) {
+  const dimension = [{ name: "sessionCampaignName" }];
+  const dateRange = { startDate: isoDaysAgo(days - 1), endDate: "today" };
+  const order = { metric: { metricName: "sessions" }, desc: true } as const;
+
+  const full = await report({
+    dimensions: dimension,
+    metrics: [
+      { name: "sessions" },
+      { name: "activeUsers" },
+      { name: "keyEvents" },
+      { name: "advertiserAdClicks" },
+      { name: "advertiserAdCost" },
+      { name: "advertiserAdCostPerKeyEvent" },
+    ],
+    dateRanges: [dateRange],
+    orderBys: [order],
+    limit: 12,
+  });
+
+  let rows: { dims: string[]; metrics: string[] }[];
+  let adsMetrics = true;
+  if (full.ok) {
+    rows = full.rows;
+  } else {
+    /* Retry without the Ads cost metrics — most commonly the property
+       simply has no Google Ads link yet. */
+    const basic = await report({
+      dimensions: dimension,
+      metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "keyEvents" }],
+      dateRanges: [dateRange],
+      orderBys: [order],
+      limit: 12,
+    });
+    if (!basic.ok) return basic;
+    rows = basic.rows;
+    adsMetrics = false;
+  }
+
+  const campaigns = rows
+    .map((row) => ({
+      name: row.dims[0] ?? "",
+      sessions: parseNumber(row.metrics[0]),
+      users: parseNumber(row.metrics[1]),
+      keyEvents: parseNumber(row.metrics[2]),
+      adClicks: adsMetrics ? parseNumber(row.metrics[3]) : null,
+      adCost: adsMetrics ? parseNumber(row.metrics[4]) : null,
+      costPerKeyEvent: adsMetrics ? parseNumber(row.metrics[5]) : null,
+    }))
+    .filter((row) => !NON_CAMPAIGNS.has(row.name))
+    .slice(0, 8);
+
+  return { ok: true as const, campaigns, adsMetrics };
+}
+
 async function fetchDevices() {
   const result = await report({
     dimensions: [{ name: "deviceCategory" }],
@@ -297,13 +402,15 @@ export async function getDashboardData(
     return cached.data;
   }
 
-  const [overview, timeseries, pages, events, channels, devices, countries, realtime] =
+  const [overview, timeseries, pages, events, channels, sources, campaigns, devices, countries, realtime] =
     await Promise.all([
       fetchOverview(days),
       fetchTimeseries(days),
       fetchPages(),
       fetchEvents(),
       fetchChannels(),
+      fetchSources(days),
+      fetchCampaigns(days),
       fetchDevices(),
       fetchCountries(),
       fetchRealtime(),
@@ -315,6 +422,11 @@ export async function getDashboardData(
   if (!pages.ok) return pages;
   if (!events.ok) return events;
   if (!channels.ok) return channels;
+  if (!sources.ok) return sources;
+  /* Campaigns are the one exception: without a Google Ads link the cost
+     metrics can be unavailable — the report already degraded to basic
+     metrics, and if even those fail the panel shows its empty state
+     instead of failing the whole dashboard. */
   if (!devices.ok) return devices;
   if (!countries.ok) return countries;
   if (!realtime.ok) return realtime;
@@ -341,6 +453,9 @@ export async function getDashboardData(
     pages: pages.pages,
     events: events.events,
     channels: channels.channels,
+    sources: sources.sources,
+    campaigns: campaigns.ok ? campaigns.campaigns : [],
+    campaignAdsMetrics: campaigns.ok ? campaigns.adsMetrics : false,
     devices: devices.devices,
     countries: countries.countries,
     realtime: realtime.realtime,

@@ -7,7 +7,10 @@ import { WhatsAppFloat } from "./components/WhatsAppFloat";
 import { MobileActionBar } from "./components/MobileActionBar";
 import { CookieBanner } from "./components/CookieBanner";
 import { GA4 } from "./components/GA4";
+import { GTM } from "./components/GTM";
+import { ConsentDefaultsScript } from "./components/ConsentDefaultsScript";
 import { JsonLd } from "./components/JsonLd";
+import { getPublicTracking } from "./lib/public-tracking";
 import { absoluteUrl, OG_IMAGE } from "./lib/seo";
 import { site } from "@/content/site";
 
@@ -58,13 +61,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  /* The GTM container id is a client-editable setting (dashboard →
+     Tracking & Google Ads). The cached read (site-tracking tag) keeps
+     pages static; saving the id revalidates it without a redeploy. */
+  const tracking = await getPublicTracking();
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? null;
+  const trackingEnabled = Boolean(gaId || tracking.gtmId);
+
   return (
     <html
       lang="en"
       className={`${playfair.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="has-mobile-bar">
+        {trackingEnabled && <ConsentDefaultsScript />}
         <a className="skip-link" href="#main">
           Skip to content
         </a>
@@ -74,7 +85,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFloat />
         <MobileActionBar />
         <CookieBanner />
-        <GA4 />
+        <GA4 gtmId={tracking.gtmId} />
+        {tracking.gtmId && <GTM gtmId={tracking.gtmId} />}
         <JsonLd
           data={{
             "@context": "https://schema.org",

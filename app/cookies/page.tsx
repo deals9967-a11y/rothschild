@@ -49,10 +49,14 @@ export default function CookiesPage() {
                   (only with your consent)
                 </a>
                 <a href="#ck-4">
-                  <span className="legal-toc-num">4</span>What we never use
+                  <span className="legal-toc-num">4</span>Marketing cookies
+                  (only with your consent)
                 </a>
                 <a href="#ck-5">
-                  <span className="legal-toc-num">5</span>Managing your choice
+                  <span className="legal-toc-num">5</span>What we never do
+                </a>
+                <a href="#ck-6">
+                  <span className="legal-toc-num">6</span>Managing your choice
                 </a>
               </nav>
             </aside>
@@ -74,14 +78,10 @@ export default function CookiesPage() {
                   not reappear on every page. Without it the site cannot
                   remember your choice.
                 </li>
-                <li>
-                  <strong>Your theme choice</strong> — dark or white, so the
-                  site opens the way you left it.
-                </li>
               </ul>
               <p>
-                These exist so the site functions properly; no marketing or
-                profiling takes place.
+                These exist so the site functions properly; no profiling
+                takes place.
               </p>
               <h2 id="ck-3">3. Analytics cookies (only with your consent)</h2>
 
@@ -91,7 +91,8 @@ export default function CookiesPage() {
                   such as which articles are read and which sections lead to
                   conversations, to improve the site. GA4 boots with all
                   tracking consent <em>denied</em>; it only sets its cookies
-                  after you press “Accept all cookies” in the banner.
+                  after you enable Analytics in the banner — with “Accept
+                  all” or a custom choice.
                 </li>
               </ul>
               <p>
@@ -109,13 +110,29 @@ export default function CookiesPage() {
                 Google receives no identifier and no cookies are written. The
                 site works fully either way.
               </p>
-              <h2 id="ck-4">4. What we never use</h2>
+              <h2 id="ck-4">4. Marketing cookies (only with your consent)</h2>
 
               <p>
-                No advertising cookies. No cross-site tracking. No selling of
-                data. No social-media pixels following you around the web.
+                While we run advertising (for example Google Ads), the site
+                may load Google Tag Manager so the advertising specialist can
+                measure whether ads bring visitors who actually interact —
+                read, message us on WhatsApp, or send the contact form.
+                Marketing cookies (ad storage, ad user data, ad
+                personalization in Google’s Consent Mode) stay
+                <em>denied by default</em> and are only enabled if you turn
+                on Marketing in the banner. If you decline, advertising
+                measurement is limited (fewer reported conversions), and
+                nothing about your visit is used to tailor ads to you.
               </p>
-              <h2 id="ck-5">5. Managing your choice</h2>
+              <h2 id="ck-5">5. What we never do</h2>
+
+              <p>
+                No selling of data. No cross-site profiling. No social-media
+                pixels following you around the web. Marketing cookies, when
+                you allow them, exist only to measure our own campaigns —
+                never to track you elsewhere.
+              </p>
+              <h2 id="ck-6">6. Managing your choice</h2>
 
               <p>
                 You can change your cookie choice at any time via “Cookie
