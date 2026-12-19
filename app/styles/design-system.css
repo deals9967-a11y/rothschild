@@ -752,45 +752,11 @@ h3 { font-size: var(--fs-h3); }
   color: var(--navy);
 }
 .btn--cookie-reject:hover { background: var(--navy); color: var(--ivory); }
-.btn--cookie-choose {
-  border-color: var(--line-gold);
-  color: var(--gold-deep);
-}
-.btn--cookie-choose:hover { background: var(--gold); color: var(--navy-deep); }
 
-/* ---- customize view: the text column owns its choices ------------------ */
+/* ---- banner copy column ------------------------------------------------ */
 .cookie-copy {
   flex: 1 1 420px;
   min-width: 0;
-}
-.cookie-choices {
-  display: grid;
-  gap: 10px;
-  margin-top: 10px;
-}
-.cookie-choice {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
-  align-items: start;
-  cursor: pointer;
-}
-.cookie-choice input {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  accent-color: var(--gold);
-  cursor: pointer;
-}
-.cookie-choice span {
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--grey);
-}
-.cookie-choice-note {
-  font-size: 0.74rem;
-  color: var(--grey);
-  margin-top: 2px;
 }
 
 /* While the cookie banner is open, keep other fixed UI out of its way */
