@@ -148,12 +148,12 @@ export async function readSettingsViaHttp(): Promise<SettingsRead> {
     return { ok: false, reason: "not-configured", message: "EDGE_CONFIG is not set." };
   }
 
-  /* The connection string itself answers with all items on both host
-     generations (edge-config.vercel.com and global-config.vercel.com);
-     newer stores additionally expose an /items suffix. Try both. */
+  /* Cache-busting parameter + explicit no-cache headers, so the store
+     is read live and never from a stale edge copy. /items first. */
+  const bust = Date.now();
   const candidates = [
-    `${conn.baseUrl}/${conn.id}?token=${encodeURIComponent(conn.token)}`,
-    `${conn.baseUrl}/${conn.id}/items?token=${encodeURIComponent(conn.token)}`,
+    `${conn.baseUrl}/${conn.id}/items?token=${encodeURIComponent(conn.token)}&_=${bust}`,
+    `${conn.baseUrl}/${conn.id}?token=${encodeURIComponent(conn.token)}&_=${bust}`,
   ];
 
   let lastError = "";
@@ -164,13 +164,24 @@ export async function readSettingsViaHttp(): Promise<SettingsRead> {
       const response = await fetch(url, {
         signal: controller.signal,
         cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${conn.token}`,
+          "Cache-Control": "no-cache",
+        },
       });
       clearTimeout(timer);
       if (!response.ok) {
         lastError = `store answered ${response.status}`;
+        console.log("[settings-read]", url.split("?")[0], response.status);
         continue;
       }
       const items = await response.json();
+      console.log(
+        "[settings-read]",
+        url.split("?")[0],
+        response.status,
+        Object.keys((items ?? {}) as object),
+      );
       return { ok: true, settings: parseItems(items) };
     } catch {
       lastError = "the settings store could not be reached";
